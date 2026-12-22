@@ -33,7 +33,8 @@ h3 {
   line-height: var(--lh-snug);
   letter-spacing: -0.015em;
   font-weight: 700;
-  color: var(--text);
+  /* Ikut warna wadah: di kartu gelap (panel bayar, rail tayang, dsb.) judul otomatis terang. */
+  color: inherit;
 }
 
 h4 {

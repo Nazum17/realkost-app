@@ -20,12 +20,28 @@ const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
  * Dimuat malas hanya di halaman pencarian. Kos tanpa titik lokasi tidak ditampilkan di peta
  * (kami tidak menebak koordinat).
  */
+/** Arahkan peta ke semua titik; bila wadah belum punya ukuran (tersembunyi), tandai untuk nanti. */
+function fitTo(m: L.Map, el: HTMLElement, pts: L.LatLngTuple[], pending: { current: boolean }) {
+  if (!el.clientWidth || !el.clientHeight) {
+    pending.current = true;
+    return;
+  }
+  pending.current = false;
+  if (pts.length === 1) m.setView(pts[0]!, 15);
+  else if (pts.length > 1) m.fitBounds(pts, { padding: [48, 48], maxZoom: 15 });
+  else m.fitBounds(INDONESIA);
+}
+
 export default function SearchMap({ items, activeId, onActivate }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
   const markers = useRef(new Map<string, L.Marker>());
   const navigate = useNavigate();
+  // Titik yang harus terlihat. Di HP peta dibuat saat kolomnya masih tersembunyi (ukuran 0),
+  // sehingga penyesuaian zoom ditunda sampai peta benar-benar tampil.
+  const points = useRef<L.LatLngTuple[]>([]);
+  const pendingFit = useRef(true);
   const latest = useRef({ onActivate, navigate });
   latest.current = { onActivate, navigate };
 
@@ -39,7 +55,15 @@ export default function SearchMap({ items, activeId, onActivate }: Props) {
     }).addTo(m);
     layer.current = L.layerGroup().addTo(m);
     map.current = m;
+    const el = box.current;
+    const ro = new ResizeObserver(() => {
+      if (!el.clientWidth || !el.clientHeight) return;
+      m.invalidateSize();
+      if (pendingFit.current) fitTo(m, el, points.current, pendingFit);
+    });
+    ro.observe(el);
     return () => {
+      ro.disconnect();
       m.remove();
       map.current = null;
       layer.current = null;
@@ -84,8 +108,8 @@ export default function SearchMap({ items, activeId, onActivate }: Props) {
       mk.addTo(g);
       markers.current.set(it.id, mk);
     }
-    if (pts.length === 1) m.setView(pts[0]!, 15);
-    else if (pts.length > 1) m.fitBounds(pts, { padding: [48, 48], maxZoom: 15 });
+    points.current = pts;
+    if (box.current) fitTo(m, box.current, pts, pendingFit);
   }, [items]);
 
   // Sorot penanda kos yang sedang disorot di daftar.

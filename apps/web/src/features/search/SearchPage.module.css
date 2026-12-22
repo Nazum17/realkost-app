@@ -412,13 +412,15 @@
   .showMap .mapCol {
     display: block;
     position: static;
-    height: calc(100svh - 14rem);
+    height: calc(100svh - 17.5rem - var(--compare-tray-h, 0px));
+    min-height: 260px;
   }
   .viewSwitch {
     display: block;
     position: fixed;
     left: 50%;
-    bottom: 1.25rem;
+    /* Naik di atas baki Bandingkan bila baki sedang tampil (variabel diisi CompareTray). */
+    bottom: calc(1.25rem + var(--compare-tray-h, 0px));
     transform: translateX(-50%);
     z-index: 1200;
     border: 0;

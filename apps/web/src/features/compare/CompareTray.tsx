@@ -1,4 +1,5 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { COMPARE_MAX, useCompare } from '../../lib/compare';
@@ -10,6 +11,20 @@ export function CompareTray() {
   const { ids, remove } = useCompare();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const tray = useRef<HTMLElement>(null);
+  const shown = ids.length > 0 && pathname !== '/bandingkan';
+  // Tinggi baki dibagikan lewat variabel CSS agar tombol melayang lain (mis. "Lihat peta" di HP) naik di atasnya.
+  useEffect(() => {
+    const el = tray.current;
+    const root = document.documentElement;
+    if (!shown || !el) return;
+    const ro = new ResizeObserver(() => root.style.setProperty('--compare-tray-h', `${el.offsetHeight + 12}px`));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty('--compare-tray-h');
+    };
+  }, [shown]);
   const q = useQuery({
     queryKey: ['compare', ids],
     queryFn: () => api.compare(ids),
@@ -18,14 +33,14 @@ export function CompareTray() {
     staleTime: 60_000,
   });
 
-  if (ids.length === 0 || pathname === '/bandingkan') return null;
+  if (!shown) return null;
   const byId = new Map(q.data?.items.map((i) => [i.id, i]));
   const missing = new Set(q.data?.missingIds);
 
   return (
     <>
       <div className={s.traySpacer} aria-hidden="true" />
-      <aside className={s.tray} aria-label="Kos yang dibandingkan">
+      <aside ref={tray} className={s.tray} aria-label="Kos yang dibandingkan">
         <ul className={s.trayList}>
           {ids.map((id) => {
             const item = byId.get(id);

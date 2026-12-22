@@ -65,7 +65,13 @@ export async function getPayment(customer: Account, bookingId: string) {
   await ownBooking(customer.id, bookingId);
   const p = await db.selectFrom('payment').select(paymentColumns).where('booking_id', '=', bookingId)
     .orderBy('created_at', 'desc').orderBy('payment_id', 'desc').executeTakeFirst();
-  return { mode: env.PAYMENT_MODE, configured: isPaymentConfigured() || env.PAYMENT_MODE === 'demo', payment: p ? presentPayment(p) : null };
+  // Yang dibayar sekarang = tagihan Unpaid paling awal (bulan ke-1 + deposit), bukan total seluruh masa sewa.
+  const due = await db.selectFrom('rent_invoice').select('amount').where('booking_id', '=', bookingId)
+    .where('invoice_status', '=', 'Unpaid').orderBy('period_no').executeTakeFirst();
+  return {
+    mode: env.PAYMENT_MODE, configured: isPaymentConfigured() || env.PAYMENT_MODE === 'demo',
+    payment: p ? presentPayment(p) : null, amountDue: due ? Number(due.amount) : null,
+  };
 }
 
 /** Membuat (atau memakai ulang) tagihan Midtrans untuk booking yang menunggu pembayaran. */

@@ -188,3 +188,8 @@
     font-size: var(--fs-md);
   }
 }
+
+/* Tema gelap: warna tipe dibuat lebih terang untuk teks, jadi latar lencana digelapkan agar teks putih tetap terbaca. */
+:global([data-theme='dark']) .tPutra { background: color-mix(in srgb, var(--c-tegel-blue) 78%, #000); }
+:global([data-theme='dark']) .tPutri { background: color-mix(in srgb, var(--c-bata) 78%, #000); }
+:global([data-theme='dark']) .tCampur { background: color-mix(in srgb, var(--c-plum) 78%, #000); }

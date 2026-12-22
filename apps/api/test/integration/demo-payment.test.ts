@@ -145,6 +145,19 @@ describe('Pembayaran simulasi (demo)', () => {
   });
 });
 
+describe('Nominal yang harus dibayar', () => {
+  it('panel bayar memakai tagihan pertama (sewa bulan ke-1 + deposit), bukan total seluruh masa sewa', async () => {
+    const { roomIds } = await createApprovedListing(owner, { price: 750_000, deposit: 300_000 });
+    const c = new Client(app);
+    await c.signIn(await createCustomer());
+    const id = (await c.post('/customer/bookings', { roomId: roomIds[0], startDate: await dbDate(5), months: 2 })).body.booking.id as string;
+    expect((await ownerClient.post(`/owner/bookings/${id}/accept`)).status).toBe(200);
+    const res = await c.get(`/customer/bookings/${id}/payment`);
+    expect(res.status).toBe(200);
+    expect(res.body.amountDue).toBe(1_050_000);
+  });
+});
+
 describe('GET /meta/config', () => {
   it('hanya membuka batas unggahan & mode pembayaran (tanpa rahasia)', async () => {
     env.PAYMENT_MODE = 'demo';

@@ -170,7 +170,13 @@ function PaymentPanel({ booking: b, onPaid }: { booking: Booking; onPaid: () => 
         <h2 id="bayar">Selesaikan pembayaran</h2>
         {left && <p className={styles.countdown}>Sisa waktu <b>{left}</b></p>}
       </div>
-      <p className={styles.payAmount}><span>Total tagihan</span> <b className="num">{formatRupiah(b.totalPrice)}</b></p>
+      <p className={styles.payAmount}>
+        <span>Tagihan pertama</span>{' '}
+        <b className="num">{info.isPending ? '…' : formatRupiah(info.data?.amountDue ?? b.totalPrice)}</b>
+      </p>
+      <p className={styles.payNote}>
+        Berisi sewa bulan ke-1 dan deposit (bila ada).{b.months > 1 && ' Bulan berikutnya ditagih per bulan, bukan sekaligus.'}
+      </p>
       {info.isPending ? (
         <p className={styles.payNote}>Memuat status tagihan…</p>
       ) : mode === 'demo' ? (

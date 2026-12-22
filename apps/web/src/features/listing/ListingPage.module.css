@@ -69,6 +69,10 @@
 .type[data-type='Putri'] { background: var(--c-bata); }
 .type[data-type='Putra'] { background: var(--c-tegel-blue); }
 .type[data-type='Campur'] { background: var(--c-plum); }
+/* Tema gelap: latar lencana digelapkan agar teks putih tetap terbaca. */
+:global([data-theme='dark']) .type[data-type='Putri'] { background: color-mix(in srgb, var(--c-bata) 78%, #000); }
+:global([data-theme='dark']) .type[data-type='Putra'] { background: color-mix(in srgb, var(--c-tegel-blue) 78%, #000); }
+:global([data-theme='dark']) .type[data-type='Campur'] { background: color-mix(in srgb, var(--c-plum) 78%, #000); }
 
 .headSide {
   display: flex;

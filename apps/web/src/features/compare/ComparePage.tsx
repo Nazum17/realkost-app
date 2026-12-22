@@ -2,7 +2,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { api, type CompareItem } from '../../lib/api';
-import { bestIndexes, facilityUnion, useCompare } from '../../lib/compare';
+import { bestIndexes, COMPARE_MAX, facilityUnion, useCompare } from '../../lib/compare';
 import { formatRating, formatRupiah } from '../../lib/format';
 import { addressQuery, distanceKm, formatDistance, mapsSearchUrl } from '../../lib/geo';
 import { useMyLocation } from '../../lib/useMyLocation';
@@ -44,7 +44,7 @@ export function ComparePage() {
         </div>
         <div>
           <p>{ids.length === 1 ? 'Tambah satu kos lagi untuk mulai membandingkan.' : 'Pilih minimal 2 kos untuk dibandingkan.'}</p>
-          <p className={s.emptyHint}>Tekan <b>+ Bandingkan</b> di kartu atau halaman kos. Kamu bisa membandingkan sampai 4 kos sekaligus.</p>
+          <p className={s.emptyHint}>Tekan <b>+ Bandingkan</b> di kartu atau halaman kos. Kamu bisa membandingkan sampai {COMPARE_MAX} kos sekaligus.</p>
         </div>
         <Link to="/cari" className={f.button}>
           Cari kos

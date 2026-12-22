@@ -669,7 +669,7 @@ export const api = {
     createBooking: (body: { roomId: string; startDate: string; months: number; note?: string | null }) =>
       http.post<{ booking: Booking }>('/customer/bookings', body),
     cancelBooking: (id: string, reason?: string) => http.post<{ booking: Booking }>(`/customer/bookings/${e(id)}/cancel`, { reason: reason ?? null }),
-    payment: (id: string) => get<{ mode: PaymentMode; configured: boolean; payment: PaymentInfo | null }>(`/customer/bookings/${e(id)}/payment`),
+    payment: (id: string) => get<{ mode: PaymentMode; configured: boolean; payment: PaymentInfo | null; amountDue: number | null }>(`/customer/bookings/${e(id)}/payment`),
     /** Pembayaran SIMULASI (server dengan PAYMENT_MODE=demo saja). */
     payDemo: (id: string) => http.post<{ payment: PaymentInfo }>(`/customer/bookings/${e(id)}/payment/demo`),
     startPayment: (id: string) => http.post<{ payment: PaymentInfo }>(`/customer/bookings/${e(id)}/payment`),

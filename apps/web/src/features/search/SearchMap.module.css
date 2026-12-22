@@ -1,5 +1,7 @@
 .wrap {
   position: relative;
+  /* Lapisan Leaflet (z-index 400+) dikurung di sini supaya tidak menutupi baki Bandingkan. */
+  isolation: isolate;
   height: 100%;
   border-radius: var(--r-lg);
   overflow: hidden;

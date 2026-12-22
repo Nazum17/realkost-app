@@ -25,12 +25,12 @@ export const LISTING_INPUT = {
 };
 
 /** Listing yang langsung tayang (dibuat sebagai system) dengan satu kamar Available. */
-export async function createApprovedListing(owner: Fixture, opts: { price?: number; minRentMonths?: number; rooms?: number } = {}) {
+export async function createApprovedListing(owner: Fixture, opts: { price?: number; minRentMonths?: number; rooms?: number; deposit?: number } = {}) {
   return withActor(SYSTEM, async (trx) => {
     const { b_house_id } = await trx.insertInto('boardinghouse').values({
       owner_id: owner.id, place_name: 'Kos Uji Tayang', address: 'Jl. Tayang No. 1', city: 'Kota Uji', district: 'Kecamatan Uji',
       house_type: 'Campur', description: 'Listing uji yang sudah disetujui untuk skenario marketplace & booking.',
-      listing_status: 'approved',
+      listing_status: 'approved', deposit_amount: opts.deposit ?? 0,
     }).returning('b_house_id').executeTakeFirstOrThrow();
     const roomIds: string[] = [];
     for (let i = 1; i <= (opts.rooms ?? 1); i++) {
