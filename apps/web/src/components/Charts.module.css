@@ -1,0 +1,122 @@
+.figure {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-dasharray: 3 4;
+}
+
+.axis {
+  font-size: 11px;
+  fill: var(--text-muted);
+  font-family: var(--font);
+}
+
+.billed {
+  fill: var(--c-cement);
+}
+
+.collected {
+  fill: var(--ink-strong);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend i,
+.donutLegend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.keyCollected { background: var(--ink-strong); }
+.keyBilled { background: var(--c-cement); }
+
+/* ---------- Donat ---------- */
+.donutWrap {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.donut {
+  width: 140px;
+  height: 140px;
+  flex: none;
+}
+
+.donutTrack {
+  fill: none;
+  stroke: var(--c-cement);
+  stroke-width: 16;
+}
+
+.seg_bottle,
+.seg_kunyit,
+.seg_leaf,
+.seg_bata {
+  fill: none;
+  stroke-width: 16;
+}
+
+.seg_bottle { stroke: var(--ink-strong); }
+.seg_kunyit { stroke: var(--c-kunyit); }
+.seg_leaf { stroke: var(--c-leaf); }
+.seg_bata { stroke: var(--c-bata); }
+
+.key_bottle { background: var(--ink-strong); }
+.key_kunyit { background: var(--c-kunyit); }
+.key_leaf { background: var(--c-leaf); }
+.key_bata { background: var(--c-bata); }
+
+.donutBig {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  fill: var(--text);
+}
+
+.donutSmall {
+  font-size: 10px;
+  fill: var(--text-muted);
+}
+
+.donutLegend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  min-width: 10rem;
+  font-size: var(--fs-sm);
+}
+
+.donutLegend li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}

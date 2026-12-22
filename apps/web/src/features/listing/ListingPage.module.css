@@ -1,0 +1,453 @@
+.page {
+  padding-top: 1.25rem;
+  padding-bottom: 4rem;
+}
+
+.state {
+  padding-block: 6rem;
+  text-align: center;
+}
+
+.state button {
+  border: 1px solid var(--ink-strong);
+  background: var(--surface);
+  border-radius: var(--r-md);
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.crumbs a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.crumbs a:hover { color: var(--ink-strong); text-decoration: underline; }
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  letter-spacing: -0.025em;
+  line-height: var(--lh-snug);
+}
+
+.sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.45rem 0 0;
+  color: var(--text-muted);
+}
+
+.type {
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--r-sm);
+  background: var(--c-bottle);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.type[data-type='Putri'] { background: var(--c-bata); }
+.type[data-type='Putra'] { background: var(--c-tegel-blue); }
+.type[data-type='Campur'] { background: var(--c-plum); }
+
+.headSide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.rating {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.rating b { color: var(--text); }
+.rating span { color: var(--c-kunyit-strong); }
+
+/* ---------- Fakta singkat di bawah galeri ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.facts div {
+  padding: 0.8rem 1rem;
+  border-left: 1px solid var(--line);
+}
+
+.facts div:first-child { border-left: 0; }
+
+.facts dt {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.facts dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+.facts dd b {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  color: var(--c-leaf);
+}
+
+/* ---------- Isi ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  margin-top: 2rem;
+}
+
+.block {
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.block:last-child { border-bottom: 0; margin-bottom: 0; }
+
+.block h2 {
+  margin: 0 0 0.75rem;
+  font-size: var(--fs-xl);
+  letter-spacing: -0.015em;
+}
+
+.block p {
+  margin: 0 0 0.5rem;
+  max-width: 68ch;
+}
+
+.description { white-space: pre-line; }
+
+.hint {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Kamar ---------- */
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.room {
+  display: grid;
+  gap: 0.3rem;
+  text-align: left;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.room:hover:not(:disabled) { border-color: var(--c-bottle-3); }
+
+.room:disabled {
+  cursor: not-allowed;
+  background: repeating-linear-gradient(135deg, transparent 0 10px, rgb(23 33 29 / 0.035) 10px 11px);
+  color: var(--text-muted);
+}
+
+.roomSelected {
+  border-color: var(--ink-strong);
+  box-shadow: inset 0 0 0 1px var(--c-bottle), 0 0 0 3px rgb(233 168 37 / 0.35);
+}
+
+.roomTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+.roomTop b { white-space: nowrap; }
+.roomBooked { color: var(--c-danger); font-size: var(--fs-xs); font-weight: 600; }
+
+.free,
+.taken {
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.free { background: var(--c-leaf-soft); color: var(--c-leaf); }
+.taken { background: var(--c-cement); color: var(--text-muted); }
+
+.roomMeta {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.roomPrice { font-weight: 700; }
+
+/* ---------- Fasilitas ✓ / ✗ ---------- */
+.facilityGroups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.facilityGroup h3 {
+  margin: 0 0 0.6rem;
+  font-size: var(--fs-md);
+}
+
+.facilities {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.facilities li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem 0.3rem 0.45rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+}
+
+.facilities li > span[aria-hidden] {
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.has {
+  background: var(--c-leaf-soft);
+  color: var(--text);
+}
+
+.has > span[aria-hidden] { background: var(--c-leaf); }
+
+.lacks {
+  background: transparent;
+  border: 1px dashed var(--line);
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: rgb(180 35 24 / 0.35);
+}
+
+.lacks > span[aria-hidden] { background: var(--c-danger); }
+
+/* ---------- Ulasan ---------- */
+.reviews {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.reviews li {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.reviewHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.stars {
+  color: var(--c-kunyit-strong);
+  letter-spacing: 0.1em;
+}
+
+.starsOff { color: var(--line); }
+
+.reviews time {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.ownerReply {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 0.9rem;
+  background: var(--c-page);
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+}
+
+.ownerReply b { color: var(--ink-strong); }
+
+.reportLink {
+  display: block;
+  margin-top: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- Lokasi ---------- */
+.distance {
+  font-weight: 700;
+  color: var(--c-leaf);
+}
+
+.mapLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.mapLinks a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mapLinks a:first-child {
+  background: var(--c-bottle);
+  border-color: var(--ink-strong);
+  color: #fff;
+}
+
+.mapLinks a:hover { border-color: var(--c-kunyit-strong); }
+
+/* ---------- Panel sewa (lihat BookingPanel.module.css) ---------- */
+.aside {
+  align-self: start;
+  position: sticky;
+  top: 5rem;
+}
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  .aside { position: static; }
+}
+
+@media (max-width: 640px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div:nth-child(3) { border-left: 0; }
+  .facts div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .title { font-size: var(--fs-xl); }
+}
+
+/* Bilah bawah di ponsel: harga + lompat ke panel sewa. */
+.mobileBar { display: none; }
+
+@media (max-width: 960px) {
+  .page { padding-bottom: 6rem; }
+  .mobileBar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 18px rgb(23 33 29 / 0.08);
+  }
+  .mobileBar p { margin: 0; display: grid; line-height: 1.2; }
+  .mobileBar b { font-family: var(--font-display); font-size: var(--fs-lg); }
+  .mobileBar span { font-size: var(--fs-xs); color: var(--text-muted); }
+  .mobileBar a {
+    padding: 0.7rem 1.2rem;
+    border-radius: var(--r-md);
+    background: var(--c-kunyit);
+    color: var(--c-ink);
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 3px 0 var(--c-kunyit-strong);
+  }
+}
+
+.lackLine {
+  margin: 0.6rem 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.lackLine b { font-weight: 600; }
+.mapFallback {
+  height: 260px;
+  margin-top: 0.75rem;
+  border-radius: var(--r-lg);
+  background: var(--c-cement);
+}
+
+.sourceNote {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--note-bg);
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  border-radius: var(--r-md);
+}
+.sourceNote p { margin: 0; }
+.sourceNote a { color: var(--text); font-weight: 600; }
+.roomTypeTag {
+  margin-left: 0.4rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ink-soft);
+}

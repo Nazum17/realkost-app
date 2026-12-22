@@ -1,0 +1,191 @@
+{
+  "_note": "Properti nyata untuk demo. Nama, titik lokasi, dan foto dari Google Maps (diunggah pemilik/pengunjung; pengguna menyatakan sudah mendapat izin pemilik dan pengunggah). University Village C8: foto dikirim langsung oleh pengguna. Harga FNR Kost & University Village C8 dari pemilik (lewat pengguna, 20-12-2026). Data lain yang tidak tersedia di sumber diisi simulasi dan ditandai di simulatedFields (izin pengguna 20-12-2026). Akun pemilik adalah akun demo, bukan identitas pemilik asli. Kost Putri Nur Kholik (22-12-2026): nama, alamat, dan titik lokasi dari Google Maps; 5 foto dikirim langsung oleh pengguna (dipakai dengan izin); harga, jumlah kamar, kapasitas, aturan, dan deposit adalah simulasi. Field cover = file foto yang dijadikan sampul (thumbnail).",
+  "facilities": { "AC": "001", "WIFI": "002", "KAMAR_MANDI_DALAM": "003", "KASUR": "004", "LEMARI": "005", "MEJA": "006", "DAPUR": "007", "PARKIR": "008", "CCTV": "010", "KIPAS": "012", "AKSES_24": "015" },
+  "newOwners": [
+    { "email": "rina.kusuma@example.com", "name": "Rina Kusuma", "phone": "081300000105" },
+    { "email": "agus.santoso@example.com", "name": "Agus Santoso", "phone": "081300000106" },
+    { "email": "wulan.sari@example.com", "name": "Wulan Sari", "phone": "081300000107" }
+  ],
+  "archive": [
+    { "id": "006", "owner": "dewi.lestari@example.com", "replacedBy": "Kos Puteri Qhouse Pekanbaru" },
+    { "id": "001", "owner": "hendra.wijaya@example.com", "replacedBy": "Griya Kost AA" },
+    { "id": "004", "owner": "bambang.prasetyo@example.com", "replacedBy": "The 10 Residence - Kost Exclusive Jakarta" },
+    { "id": "003", "owner": "siti.rahmawati@example.com", "replacedBy": "Kost Jogja Mami Siti" }
+  ],
+  "properties": [
+    {
+      "slug": "qhouse-pekanbaru",
+      "owner": "dewi.lestari@example.com",
+      "name": "Kos Puteri Qhouse Pekanbaru",
+      "mapsUrl": "https://maps.app.goo.gl/XziQgb9ZzDJNFZCHA",
+      "location": { "lat": 0.5036877, "lng": 101.4601067 },
+      "address": "Gang Kandis, Tangkerang Utara, Bukit Raya, Pekanbaru, Riau 28131",
+      "city": "Pekanbaru",
+      "district": "Bukit Raya",
+      "type": "Putri",
+      "description": "Kos khusus putri di kawasan Tangkerang Utara, Bukit Raya, Pekanbaru. Bangunan dua lantai dengan halaman berpagar, taman, dan gazebo kayu. Kamar berisi kasur dan perabot dasar; kamar mandi bersama di setiap lantai.",
+      "rules": "Khusus putri. Tamu lawan jenis hanya sampai ruang tamu. Jam malam 22.00.",
+      "deposit": 0,
+      "houseFacilities": ["WIFI", "PARKIR"],
+      "rooms": [
+        { "number": "A1", "type": "Kamar Non-AC", "price": 900000, "floor": 1, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "KIPAS"] },
+        { "number": "A2", "type": "Kamar Non-AC", "price": 900000, "floor": 1, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "KIPAS"] },
+        { "number": "B1", "type": "Kamar AC", "price": 1250000, "floor": 2, "size": "3x4 m", "facilities": ["KASUR", "LEMARI", "MEJA", "AC"] },
+        { "number": "B2", "type": "Kamar AC", "price": 1250000, "floor": 2, "size": "3x4 m", "facilities": ["KASUR", "LEMARI", "MEJA", "AC"] }
+      ],
+      "source": "Nama, titik lokasi, dan foto dari Google Maps (diunggah pemilik/pengunjung, dipakai dengan izin). Alamat adalah perkiraan dari titik peta (OpenStreetMap). Tipe putri sesuai nama kos.",
+      "photoCredit": "Foto: kontributor Google Maps untuk tempat ini (dipakai dengan izin)",
+      "simulatedFields": ["harga", "kamar", "kapasitas", "fasilitas", "deskripsi", "aturan", "deposit"]
+    },
+    {
+      "slug": "griya-kost-aa",
+      "owner": "hendra.wijaya@example.com",
+      "name": "Griya Kost AA",
+      "mapsUrl": "https://maps.app.goo.gl/NQLwQz3qGcwE5rfE7",
+      "location": { "lat": -7.9387519, "lng": 112.6033153 },
+      "address": "Jl. Mertojoyo Barat, Merjosari, Lowokwaru, Kota Malang, Jawa Timur 65144",
+      "city": "Malang",
+      "district": "Lowokwaru",
+      "type": "Campur",
+      "description": "Kos bangunan baru di Merjosari, Lowokwaru, akses langsung ke jalan dan dekat kampus. Menurut banner pemilik di Google Maps: full furniture (tempat tidur, lemari, meja), WiFi gratis, CCTV 24 jam, TV, kulkas, tempat cuci dan jemur, serta area parkir. Pembayaran bisa bulanan, per semester, atau tahunan.",
+      "rules": "Pembayaran bulanan, semester, atau tahunan. Jaga kebersihan area bersama.",
+      "deposit": 0,
+      "houseFacilities": ["WIFI", "CCTV", "PARKIR"],
+      "rooms": [
+        { "number": "101", "type": "Kamar Non-AC", "price": 900000, "floor": 1, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA", "KIPAS"] },
+        { "number": "102", "type": "Kamar Non-AC", "price": 900000, "floor": 1, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA", "KIPAS"] },
+        { "number": "201", "type": "Kamar AC", "price": 1300000, "floor": 2, "size": "3x4 m", "facilities": ["KASUR", "LEMARI", "MEJA", "AC"] },
+        { "number": "202", "type": "Kamar AC", "price": 1300000, "floor": 2, "size": "3x4 m", "facilities": ["KASUR", "LEMARI", "MEJA", "AC"] }
+      ],
+      "source": "Nama, titik lokasi, foto, dan daftar fasilitas dari Google Maps (foto dan banner pemilik, dipakai dengan izin). Alamat adalah perkiraan dari titik peta (OpenStreetMap).",
+      "photoCredit": "Foto: kontributor Google Maps untuk tempat ini (dipakai dengan izin)",
+      "simulatedFields": ["harga", "kamar", "kapasitas", "tipe", "aturan", "deposit"]
+    },
+    {
+      "slug": "the-10-residence",
+      "owner": "bambang.prasetyo@example.com",
+      "name": "The 10 Residence - Kost Exclusive Jakarta",
+      "mapsUrl": "https://maps.app.goo.gl/gHzmL1ckxxLzQNQ46",
+      "location": { "lat": -6.2118931, "lng": 106.8264782 },
+      "address": "Jl. Karet Karya, Karet, Setiabudi, Jakarta Selatan, DKI Jakarta 12910",
+      "city": "Jakarta Selatan",
+      "district": "Setiabudi",
+      "type": "Campur",
+      "description": "Kost eksklusif di Karet, Setiabudi, dekat kawasan perkantoran Jakarta Selatan. Bangunan bertingkat dengan carport, lorong berkeramik, dan kamar berisi kasur, lemari, serta meja.",
+      "rules": "Tamu wajib lapor penjaga. Dilarang merokok di dalam kamar.",
+      "deposit": 0,
+      "houseFacilities": ["WIFI", "CCTV", "AKSES_24", "PARKIR"],
+      "rooms": [
+        { "number": "201", "type": "Kamar AC", "price": 2750000, "floor": 2, "size": "3x4 m", "facilities": ["KASUR", "LEMARI", "MEJA", "AC", "KAMAR_MANDI_DALAM"] },
+        { "number": "202", "type": "Kamar AC", "price": 2750000, "floor": 2, "size": "3x4 m", "facilities": ["KASUR", "LEMARI", "MEJA", "AC", "KAMAR_MANDI_DALAM"] },
+        { "number": "301", "type": "Kamar AC Besar", "price": 3250000, "floor": 3, "size": "4x4 m", "facilities": ["KASUR", "LEMARI", "MEJA", "AC", "KAMAR_MANDI_DALAM"] },
+        { "number": "302", "type": "Kamar AC Besar", "price": 3250000, "floor": 3, "size": "4x4 m", "facilities": ["KASUR", "LEMARI", "MEJA", "AC", "KAMAR_MANDI_DALAM"] }
+      ],
+      "source": "Nama, titik lokasi, dan foto dari Google Maps (diunggah pemilik/pengunjung, dipakai dengan izin). Alamat adalah perkiraan dari titik peta (OpenStreetMap).",
+      "photoCredit": "Foto: kontributor Google Maps untuk tempat ini (dipakai dengan izin)",
+      "simulatedFields": ["harga", "kamar", "kapasitas", "fasilitas", "tipe", "aturan", "deposit"]
+    },
+    {
+      "slug": "kost-jogja-mami-siti",
+      "owner": "siti.rahmawati@example.com",
+      "name": "Kost Jogja Mami Siti",
+      "mapsUrl": "https://maps.app.goo.gl/NB53DX33teuJaDVG8",
+      "location": { "lat": -7.7897574, "lng": 110.3499357 },
+      "address": "Tegalrejo, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55244",
+      "city": "Yogyakarta",
+      "district": "Tegalrejo",
+      "type": "Campur",
+      "description": "Kos dua lantai di Tegalrejo, Yogyakarta. Ada dapur bersama, teras di lantai bawah dan lantai dua, serta lorong antar kamar yang terang. Kamar berisi kasur, lemari, dan meja belajar.",
+      "rules": "Jaga kebersihan dapur bersama. Tamu menginap wajib izin.",
+      "deposit": 0,
+      "houseFacilities": ["DAPUR", "WIFI"],
+      "rooms": [
+        { "number": "1A", "type": "Kamar Non-AC", "price": 850000, "floor": 1, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA", "KIPAS"] },
+        { "number": "1B", "type": "Kamar Non-AC", "price": 850000, "floor": 1, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA", "KIPAS"] },
+        { "number": "2A", "type": "Kamar AC", "price": 1200000, "floor": 2, "size": "3x4 m", "facilities": ["KASUR", "LEMARI", "MEJA", "AC"] },
+        { "number": "2B", "type": "Kamar AC", "price": 1200000, "floor": 2, "size": "3x4 m", "facilities": ["KASUR", "LEMARI", "MEJA", "AC"] }
+      ],
+      "source": "Nama, titik lokasi, dan foto dari Google Maps (diunggah pemilik/pengunjung, dipakai dengan izin; dapur bersama dan teras sesuai keterangan pada foto). Alamat adalah perkiraan dari titik peta (OpenStreetMap).",
+      "photoCredit": "Foto: kontributor Google Maps untuk tempat ini (dipakai dengan izin)",
+      "simulatedFields": ["harga", "kamar", "kapasitas", "fasilitas", "tipe", "aturan", "deposit"]
+    },
+    {
+      "slug": "fnr-kost",
+      "owner": "rina.kusuma@example.com",
+      "name": "FNR Kost",
+      "mapsUrl": "https://maps.app.goo.gl/xEsYoNiiJ6J8e1u47",
+      "location": { "lat": -7.9439519, "lng": 112.6776684 },
+      "address": "Jl. Abdillah No.4, RT.02/RW.02, Genitri, Tirtomoyo, Kec. Pakis, Kabupaten Malang, Jawa Timur 65154",
+      "city": "Malang",
+      "district": "Pakis",
+      "type": "Putra",
+      "description": "Kos putra (nama di Google Maps: Kost Putra Malang - FnR kost) di Tirtomoyo, Pakis, dekat kawasan Araya. Bangunan baru dua lantai dengan fasad kayu, lorong berkeramik, gazebo, dan kamar berisi kasur, lemari, meja, serta kursi. Tersedia kamar tanpa AC dan kamar ber-AC.",
+      "rules": "Khusus putra. Jaga ketenangan setelah pukul 22.00.",
+      "deposit": 0,
+      "houseFacilities": ["WIFI", "PARKIR"],
+      "rooms": [
+        { "number": "1", "type": "Kamar Non-AC", "price": 850000, "floor": 1, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA", "KAMAR_MANDI_DALAM"] },
+        { "number": "2", "type": "Kamar Non-AC", "price": 850000, "floor": 1, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA", "KAMAR_MANDI_DALAM"] },
+        { "number": "3", "type": "Kamar Non-AC", "price": 850000, "floor": 1, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA", "KAMAR_MANDI_DALAM"] },
+        { "number": "4", "type": "Kamar AC", "price": 1200000, "floor": 2, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA", "KAMAR_MANDI_DALAM", "AC"] },
+        { "number": "5", "type": "Kamar AC", "price": 1200000, "floor": 2, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA", "KAMAR_MANDI_DALAM", "AC"] },
+        { "number": "6", "type": "Kamar AC", "price": 1200000, "floor": 2, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA", "KAMAR_MANDI_DALAM", "AC"] }
+      ],
+      "source": "Nama, alamat, titik lokasi, dan foto dari Google Maps (diunggah pemilik/pengunjung, dipakai dengan izin). Harga dari pemilik: Rp850.000 tanpa AC, Rp1.200.000 dengan AC.",
+      "photoCredit": "Foto: kontributor Google Maps untuk tempat ini (dipakai dengan izin)",
+      "simulatedFields": ["kamar", "kapasitas", "fasilitas", "aturan", "deposit"]
+    },
+    {
+      "slug": "university-village-c8",
+      "owner": "agus.santoso@example.com",
+      "name": "University Village C8",
+      "mapsUrl": "https://maps.app.goo.gl/VBzndnDiWanmg1k16",
+      "location": { "lat": -7.941623, "lng": 112.6816295 },
+      "address": "Unit C8, Perumahan University Village, Araya, Genitri, Tirtomoyo, Kec. Pakis, Kabupaten Malang, Jawa Timur",
+      "city": "Malang",
+      "district": "Pakis",
+      "type": "Campur",
+      "description": "Kamar kos di unit C8 kompleks University Village, kawasan Araya. Kamar berisi kasur, lemari cermin, dan meja belajar; tersedia dapur bersama dengan kulkas dan kompor. Tersedia kamar tanpa AC dan kamar ber-AC.",
+      "rules": "Jaga kebersihan dapur bersama. Tamu menginap wajib izin pengelola.",
+      "deposit": 0,
+      "houseFacilities": ["DAPUR", "WIFI"],
+      "rooms": [
+        { "number": "C8-1", "type": "Kamar Non-AC", "price": 1000000, "floor": 1, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA"] },
+        { "number": "C8-2", "type": "Kamar Non-AC", "price": 1000000, "floor": 1, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA"] },
+        { "number": "C8-3", "type": "Kamar AC", "price": 1300000, "floor": 2, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA", "AC"] },
+        { "number": "C8-4", "type": "Kamar AC", "price": 1300000, "floor": 2, "size": "3x3 m", "facilities": ["KASUR", "LEMARI", "MEJA", "AC"] }
+      ],
+      "source": "Foto unit C8 dikirim langsung oleh pemilik (dipakai dengan izin). Titik lokasi: kompleks University Village di Google Maps. Harga dari pemilik: Rp1.000.000 tanpa AC, Rp1.300.000 dengan AC.",
+      "photoCredit": "Foto: pemilik unit C8 University Village (dipakai dengan izin)",
+      "cover": "05.jpg",
+      "photoCreditUrl": null,
+      "simulatedFields": ["kamar", "kapasitas", "fasilitas", "tipe", "aturan", "deposit"]
+    },
+    {
+      "slug": "kos-putri-nur-kholik",
+      "owner": "wulan.sari@example.com",
+      "name": "Kost Putri Nur Kholik",
+      "mapsUrl": "https://maps.app.goo.gl/kmzLywWnfXzLxwdy9",
+      "location": { "lat": -7.9380875, "lng": 112.6759219 },
+      "address": "Jl. Raya Dipomanggolo, Sumber Bening, Tirtomoyo, Kec. Pakis, Kabupaten Malang, Jawa Timur 65154",
+      "city": "Malang",
+      "district": "Pakis",
+      "type": "Putri",
+      "description": "Kos putri di Jl. Raya Dipomanggolo, Tirtomoyo, Pakis, dekat kawasan Araya. Kamar berisi kasur dengan sandaran, meja belajar, dan lemari pakaian, dengan kamar mandi dalam (kloset duduk dan shower). Tersedia dapur bersama dengan kompor, bak cuci piring, dan kulkas, serta area mesin cuci bersama.",
+      "rules": "Khusus putri. Jaga kebersihan dapur dan area mesin cuci bersama.",
+      "deposit": 0,
+      "houseFacilities": ["DAPUR", "PARKIR"],
+      "rooms": [
+        { "number": "1", "type": "Kamar Non-AC", "price": 800000, "floor": null, "size": null, "facilities": ["KASUR", "LEMARI", "MEJA", "KAMAR_MANDI_DALAM"] },
+        { "number": "2", "type": "Kamar Non-AC", "price": 800000, "floor": null, "size": null, "facilities": ["KASUR", "LEMARI", "MEJA", "KAMAR_MANDI_DALAM"] },
+        { "number": "3", "type": "Kamar Non-AC", "price": 800000, "floor": null, "size": null, "facilities": ["KASUR", "LEMARI", "MEJA", "KAMAR_MANDI_DALAM"] },
+        { "number": "4", "type": "Kamar Non-AC", "price": 800000, "floor": null, "size": null, "facilities": ["KASUR", "LEMARI", "MEJA", "KAMAR_MANDI_DALAM"] }
+      ],
+      "source": "Nama, alamat, dan titik lokasi dari Google Maps. 5 foto (kamar, lemari & pintu kamar mandi, kamar mandi, dapur bersama, area mesin cuci) dikirim langsung oleh pengguna dan dipakai dengan izin. Harga, jumlah kamar, dan aturan belum dikonfirmasi pemilik (simulasi).",
+      "photoCredit": "Foto: dikirim pengguna untuk Kost Putri Nur Kholik (dipakai dengan izin)",
+      "cover": "01.jpg",
+      "photoCreditUrl": null,
+      "simulatedFields": ["harga", "kamar", "kapasitas", "aturan", "deposit"]
+    }
+  ]
+}

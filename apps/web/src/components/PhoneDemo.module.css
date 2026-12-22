@@ -1,0 +1,128 @@
+.phone {
+  position: relative;
+  width: 168px;
+  aspect-ratio: 9 / 18.5;
+  background: #0f1830;
+  border-radius: 26px;
+  padding: 8px;
+  flex: none;
+}
+
+.notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 46px;
+  height: 12px;
+  margin-left: -23px;
+  border-radius: 8px;
+  background: #0f1830;
+  z-index: 2;
+}
+
+.screen {
+  height: 100%;
+  border-radius: 19px;
+  overflow: hidden;
+  background: var(--c-chalk);
+  display: flex;
+  flex-direction: column;
+}
+
+.appbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 26px 10px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--c-night);
+  background: var(--c-white);
+  border-bottom: 1px solid var(--line);
+}
+
+.viewport {
+  flex: 1;
+  overflow: hidden;
+  padding: 0 8px;
+}
+
+.feed {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 0;
+  animation: feed calc(var(--n) * 2.6s) linear infinite;
+  will-change: transform;
+}
+
+.phone:hover .feed {
+  animation-play-state: paused;
+}
+
+@keyframes feed {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 7px;
+  align-items: center;
+  background: var(--c-white);
+  border-radius: 8px;
+  padding: 5px;
+  margin-bottom: 6px;
+}
+
+.item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.item div {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.item b {
+  font-size: 9.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--c-night);
+}
+
+.item span {
+  font-size: 8.5px;
+  color: var(--c-muted);
+}
+
+.item em {
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--c-night);
+}
+
+.dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-leaf);
+}
+
+.noPhoto {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  background: var(--c-cement);
+}

@@ -1,0 +1,39 @@
+{
+  "note": "Foto CONTOH untuk kos data demo/akademik. Foto nyata berlisensi bebas (Wikimedia Commons, Flickr CC BY, Unsplash) dari tempat lain, BUKAN foto kos yang bersangkutan. Ditampilkan berlabel \"Foto contoh\" beserta kredit pembuat, sumber, dan lisensi. Urutan = urutan tampil (pertama = sampul).",
+  "listings": {
+    "001": [
+      { "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Ibis_Styles_Benoa_room_%2811267203584%29.jpg/1280px-Ibis_Styles_Benoa_room_%2811267203584%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Ibis_Styles_Benoa_room_(11267203584).jpg", "credit": "Foto: Simon_sees / Wikimedia Commons, CC BY 2.0" },
+      { "src": "https://live.staticflickr.com/65535/50664875891_c30194bb2d_b.jpg", "page": "https://www.flickr.com/photos/165055504@N04/50664875891", "credit": "Foto: PlayaNegraRealty / Flickr, CC BY 2.0" },
+      { "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Ciater_Spa_Resort_bathroom.jpg/1280px-Ciater_Spa_Resort_bathroom.jpg", "page": "https://commons.wikimedia.org/wiki/File:Ciater_Spa_Resort_bathroom.jpg", "credit": "Foto: Midori / Wikimedia Commons, CC BY 3.0" },
+      { "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/The_Sun%2C_the_Trees_%26_the_Sea_6.jpg/1280px-The_Sun%2C_the_Trees_%26_the_Sea_6.jpg", "page": "https://commons.wikimedia.org/wiki/File:The_Sun,_the_Trees_%26_the_Sea_6.jpg", "credit": "Foto: Humboldt / Wikimedia Commons, CC BY-SA 4.0" },
+      { "src": "https://live.staticflickr.com/65535/50664132818_cb2db914fd_b.jpg", "page": "https://www.flickr.com/photos/165055504@N04/50664132818", "credit": "Foto: PlayaNegraRealty / Flickr, CC BY 2.0" }
+    ],
+    "002": [
+      { "src": "https://live.staticflickr.com/7098/7389656158_a53e06f652_b.jpg", "page": "https://www.flickr.com/photos/45972156@N04/7389656158", "credit": "Foto: DoNotLick / Flickr, CC BY 2.0" },
+      { "src": "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=1600&q=80&fm=jpg", "page": "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf", "credit": "Foto: Unsplash, Unsplash License" },
+      { "src": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1600&q=80&fm=jpg", "page": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14", "credit": "Foto: Unsplash, Unsplash License" },
+      { "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/PENGINAPAN_CAHYA_MEDINA_Kota_MALINO.jpg/1280px-PENGINAPAN_CAHYA_MEDINA_Kota_MALINO.jpg", "page": "https://commons.wikimedia.org/wiki/File:PENGINAPAN_CAHYA_MEDINA_Kota_MALINO.jpg", "credit": "Foto: Sarahwootekh / Wikimedia Commons, CC BY-SA 4.0" }
+    ],
+    "003": [
+      { "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Resort_Gili_trawangan_hotel.jpg/1280px-Resort_Gili_trawangan_hotel.jpg", "page": "https://commons.wikimedia.org/wiki/File:Resort_Gili_trawangan_hotel.jpg", "credit": "Foto: Ggwitak / Wikimedia Commons, CC BY-SA 4.0" },
+      { "src": "https://live.staticflickr.com/5592/15018449557_7d6c282ed6_b.jpg", "page": "https://www.flickr.com/photos/63503049@N03/15018449557", "credit": "Foto: travelourplanet.com / Flickr, CC BY 2.0" },
+      { "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Gayung.jpg/1280px-Gayung.jpg", "page": "https://commons.wikimedia.org/wiki/File:Gayung.jpg", "credit": "Foto: Harditaher / Wikimedia Commons, CC BY-SA 4.0" },
+      { "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Watukarung_village_2.jpg/1280px-Watukarung_village_2.jpg", "page": "https://commons.wikimedia.org/wiki/File:Watukarung_village_2.jpg", "credit": "Foto: Humboldt / Wikimedia Commons, CC BY-SA 4.0" },
+      { "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/The_Sun%2C_the_Trees_%26_the_Sea_2.jpg/1280px-The_Sun%2C_the_Trees_%26_the_Sea_2.jpg", "page": "https://commons.wikimedia.org/wiki/File:The_Sun,_the_Trees_%26_the_Sea_2.jpg", "credit": "Foto: Humboldt / Wikimedia Commons, CC BY-SA 4.0" }
+    ],
+    "004": [
+      { "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Medan_-_Principal_Officer-Consul_General_Residence_-_1987_-_DPLA_-_feeae5ba40fa8627178cedd377887e52.jpg/1280px-Medan_-_Principal_Officer-Consul_General_Residence_-_1987_-_DPLA_-_feeae5ba40fa8627178cedd377887e52.jpg", "page": "https://commons.wikimedia.org/wiki/File:Medan_-_Principal_Officer-Consul_General_Residence_-_1987_-_DPLA_-_feeae5ba40fa8627178cedd377887e52.jpg", "credit": "Foto: U.S. Department of State / Wikimedia Commons, domain publik" },
+      { "src": "https://live.staticflickr.com/65535/50664954447_d235eac1dc_b.jpg", "page": "https://www.flickr.com/photos/165055504@N04/50664954447", "credit": "Foto: PlayaNegraRealty / Flickr, CC BY 2.0" },
+      { "src": "https://live.staticflickr.com/65535/50664133083_70b91e0e27_b.jpg", "page": "https://www.flickr.com/photos/165055504@N04/50664133083", "credit": "Foto: PlayaNegraRealty / Flickr, CC BY 2.0" },
+      { "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Kotanopan_guesthouse.jpg/1280px-Kotanopan_guesthouse.jpg", "page": "https://commons.wikimedia.org/wiki/File:Kotanopan_guesthouse.jpg", "credit": "Foto: Humboldt / Wikimedia Commons, CC BY-SA 4.0" },
+      { "src": "https://live.staticflickr.com/5568/15018319630_3d873fb562_b.jpg", "page": "https://www.flickr.com/photos/63503049@N03/15018319630", "credit": "Foto: travelourplanet.com / Flickr, CC BY 2.0" }
+    ],
+    "006": [
+      { "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Junior_Suite.jpg/1280px-Junior_Suite.jpg", "page": "https://commons.wikimedia.org/wiki/File:Junior_Suite.jpg", "credit": "Foto: Menumbing Heritage Hotel / Wikimedia Commons, CC BY-SA 4.0" },
+      { "src": "https://live.staticflickr.com/3840/15205009045_60681fc707_b.jpg", "page": "https://www.flickr.com/photos/63503049@N03/15205009045", "credit": "Foto: travelourplanet.com / Flickr, CC BY 2.0" },
+      { "src": "https://images.unsplash.com/photo-1631049035182-249067d7618e?w=1600&q=80&fm=jpg", "page": "https://images.unsplash.com/photo-1631049035182-249067d7618e", "credit": "Foto: Unsplash, Unsplash License" },
+      { "src": "https://images.unsplash.com/photo-1560448075-bb485b067938?w=1600&q=80&fm=jpg", "page": "https://images.unsplash.com/photo-1560448075-bb485b067938", "credit": "Foto: Unsplash, Unsplash License" },
+      { "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/The_Sun%2C_the_Trees_%26_the_Sea_7.jpg/1280px-The_Sun%2C_the_Trees_%26_the_Sea_7.jpg", "page": "https://commons.wikimedia.org/wiki/File:The_Sun,_the_Trees_%26_the_Sea_7.jpg", "credit": "Foto: Humboldt / Wikimedia Commons, CC BY-SA 4.0" }
+    ]
+  }
+}

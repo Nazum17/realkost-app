@@ -1,0 +1,190 @@
+.row {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.row:hover,
+.active {
+  border-color: var(--c-bottle-3);
+  box-shadow: var(--shadow-1);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 1.1rem;
+  padding: 0.7rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.photo {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.2rem 0.3rem 0.2rem 0;
+}
+
+.kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.type {
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--r-sm);
+  color: var(--c-white);
+  font-weight: 700;
+}
+
+.tPutra { background: var(--c-tegel-blue); }
+.tPutri { background: var(--c-bata); }
+.tCampur { background: var(--c-plum); }
+
+.name {
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+}
+
+.row:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.highlights {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.distance {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-right: 8.5rem;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap; /* layar 320px: "/bulan" turun baris, bukan terpotong */
+  align-items: baseline;
+  gap: 0 0.3rem;
+}
+
+.from,
+.per {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.price b {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  font-size: var(--fs-sm);
+}
+
+.available {
+  color: var(--c-leaf);
+  font-weight: 600;
+}
+
+.full {
+  color: var(--text-muted);
+}
+
+.rating {
+  color: var(--text-muted);
+}
+
+.count {
+  font-size: var(--fs-xs);
+}
+
+.actions {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+}
+
+.line {
+  height: 12px;
+  border-radius: 4px;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, var(--skeleton-a) 0%, var(--skeleton-b) 50%, var(--skeleton-a) 100%) 0 0 / 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .link {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.55rem;
+  }
+  .photo {
+    aspect-ratio: 3 / 4;
+  }
+  .name {
+    font-size: var(--fs-md);
+  }
+  .highlights {
+    display: none;
+  }
+  .foot {
+    padding-right: 0;
+    flex-direction: column;
+    align-items: start;
+  }
+  .meta {
+    font-size: var(--fs-xs);
+  }
+  .actions {
+    position: static;
+    padding: 0 0.55rem 0.55rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+/* HP kecil: angka harga sedikit lebih kecil supaya "mulai Rp…" tetap satu baris; "/bulan" boleh turun. */
+@media (max-width: 360px) {
+  .price b {
+    font-size: var(--fs-md);
+  }
+}

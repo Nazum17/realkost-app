@@ -1,0 +1,28 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.6rem 0.15rem 0.5rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  line-height: 1.6;
+}
+
+/* Titik status: kuning "lampu" untuk yang menunggu tindakan, hijau "daun" untuk yang aman. */
+.badge::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.neutral { background: var(--c-cement); color: var(--tone-neutral-fg); }
+.wait { background: var(--tone-wait-bg); color: var(--tone-wait-fg); }
+.wait::before { background: var(--c-lamp-strong); box-shadow: 0 0 0 3px rgb(255 185 56 / 0.35); }
+.info { background: var(--tone-info-bg); color: var(--ink-strong); }
+.good { background: var(--tone-good-bg); color: var(--tone-good-fg); }
+.bad { background: var(--tone-bad-bg); color: var(--tone-bad-fg); }

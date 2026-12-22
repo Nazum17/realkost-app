@@ -1,0 +1,198 @@
+/* Antrean kerja ("Perlu ditindaklanjuti") dan panel aktivitas beranda dasbor. */
+.work {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.workHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.workHead h2 {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+
+.workHead span {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.1rem;
+  height: 100%;
+  padding: 0.85rem 1rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.tile:hover { border-color: var(--c-bottle-3); transform: translateY(-1px); }
+.tile:focus-visible { outline: 3px solid var(--c-kunyit); outline-offset: 2px; }
+
+.tile b {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.tileLabel {
+  font-size: var(--fs-sm);
+  font-weight: 650;
+}
+
+.tile small {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+/* Perlu ditangani: ubin kunyit dengan wajik tegel (motif logo) di pojok. */
+.tile[data-tone='act'] {
+  border-color: color-mix(in srgb, var(--c-kunyit) 55%, var(--line));
+  background: var(--c-kunyit-soft);
+}
+
+.tile[data-tone='act']::after,
+.tile[data-tone='urgent']::after {
+  content: '';
+  position: absolute;
+  top: 0.85rem;
+  right: 0.9rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--c-kunyit);
+  transform: rotate(45deg);
+}
+
+.tile[data-tone='act'] small { color: var(--tone-wait-fg); }
+
+.tile[data-tone='urgent'] {
+  border-color: color-mix(in srgb, var(--c-danger) 40%, var(--line));
+  background: var(--c-danger-soft);
+}
+
+.tile[data-tone='urgent']::after { background: var(--c-danger); }
+.tile[data-tone='urgent'] b,
+.tile[data-tone='urgent'] small { color: var(--c-danger); }
+
+.tile[data-tone='done'] b { color: color-mix(in srgb, var(--text-muted) 70%, var(--bg)); }
+.tile[data-tone='done'] small { color: var(--c-leaf); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition: none; }
+  .tile:hover { transform: none; }
+}
+
+/* ---------- Panel aktivitas ---------- */
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.1rem 1.25rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.panelHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.panelHead h2 { margin: 0; font-size: var(--fs-md); }
+.panelHead a { font-size: var(--fs-sm); }
+
+.quiet {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.feed {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feed li + li { border-top: 1px solid var(--line); }
+
+.feedRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 0.4rem;
+  margin: 0 -0.4rem;
+  border-radius: var(--r-sm, 6px);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.feedRow:hover { background: color-mix(in srgb, var(--c-bottle) 5%, transparent); }
+.feedRow:focus-visible { outline: 3px solid var(--c-kunyit); outline-offset: 1px; }
+
+.feedMain { display: grid; gap: 0.1rem; min-width: 0; }
+.feedMain b { font-size: var(--fs-sm); font-weight: 650; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.feedMain small { font-size: var(--fs-xs); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feedKos { margin-left: 0.35rem; font-weight: 500; color: var(--text-muted); }
+
+.feedRow[data-unread] .snippet { color: var(--text); font-weight: 600; }
+
+.feedSide {
+  display: grid;
+  justify-items: end;
+  gap: 0.2rem;
+  text-align: right;
+}
+
+.feedSide small { font-size: var(--fs-xs); color: var(--text-muted); white-space: nowrap; }
+.feedSide small[data-overdue] { color: var(--c-danger); font-weight: 600; }
+
+.unread {
+  min-width: 1.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--c-kunyit);
+  color: var(--c-bottle);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Ponsel: ubin jadi baris ringkas (angka di kiri) agar antrean tidak memenuhi layar. */
+@media (max-width: 560px) {
+  .tiles { grid-template-columns: 1fr; gap: 0.4rem; }
+  .tile {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 0.75rem;
+    align-items: center;
+    padding: 0.6rem 2rem 0.6rem 0.9rem;
+  }
+  .tile b { grid-row: 1 / 3; font-size: 1.6rem; text-align: center; }
+  .tile::after { top: 50% !important; margin-top: -0.275rem; }
+}

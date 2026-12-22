@@ -1,0 +1,41 @@
+# Dependencies & build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment (rahasia — jangan pernah di-commit)
+.env
+.env.*
+!.env.example
+# Secret lokal wrangler (Cloudflare Pages Functions) dan cache wrangler
+.dev.vars
+.dev.vars.*
+.wrangler/
+# Berkas rahasia deploy selalu disimpan di luar repo (C:\Users\LENOVO\realkost-secrets); jaga-jaga bila tersalin
+deploy.env
+neon.generated.env
+
+# Upload pengguna (dev)
+apps/api/uploads/
+
+# Log & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+
+# Backup database lokal (berisi data, jangan di-commit)
+backups/
+
+# Outbox email dev & file runtime API
+apps/api/var/
+
+# Tugas akademik ikut di repositori (deliverable kuliah). Tidak ikut deploy: lihat .vercelignore.
+# Cadangan kerja lama tidak di-commit.
+tugas-database-technology/_backup_*/
+
+# Unggahan uji E2E
+apps/api/var/e2e-uploads/

@@ -1,0 +1,44 @@
+/* Ubin kecil berbingkai, serasi dengan sudut "tegel" di header — bukan kapsul generik */
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color var(--dur-fast), background var(--dur-fast), color var(--dur-fast);
+}
+
+.toggle:hover {
+  border-color: var(--c-kunyit);
+  color: var(--ink-strong);
+}
+
+.toggle[aria-pressed='true'] {
+  color: var(--c-kunyit);
+}
+
+.toggle:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.icon {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toggle:active .icon {
+    transform: rotate(-20deg);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+}
+
+/* Di atas header hijau botol (beranda) */
+.onDark {
+  border-color: rgb(255 255 255 / 0.28);
+}

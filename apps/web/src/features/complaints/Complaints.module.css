@@ -1,0 +1,207 @@
+/* Pengaduan penghuni: daftar seperti buku laporan, detail seperti percakapan bertanggal. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.head > div { max-width: 68ch; }
+
+.overdue {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--c-danger) 35%, transparent);
+  border-radius: var(--r-md);
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.overdue b { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; }
+.overdue span { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Saringan status: deretan tab dengan angka. */
+.tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin: 1.25rem 0 1rem;
+  padding-bottom: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.tabs button b {
+  min-width: 1.5rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--r-pill);
+  background: var(--c-cement);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+.tabs button[aria-pressed='true'] { border-color: var(--ink-strong); background: var(--c-bottle); color: #fff; }
+.tabs button[aria-pressed='true'] b { background: var(--c-kunyit); color: var(--c-bottle); }
+
+.list { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.25rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.row:hover { border-color: var(--c-bottle-3); box-shadow: 0 2px 0 var(--c-kunyit); }
+.row:focus-visible { outline: 3px solid var(--c-kunyit); outline-offset: 2px; }
+.row[data-status='Closed'] { background: color-mix(in srgb, var(--surface) 70%, var(--bg)); }
+.row[data-status='Closed'] .rowTitle { color: var(--text-muted); }
+
+.rowMain { display: grid; gap: 0.35rem; min-width: 0; }
+.rowTop { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.rowTitle { margin: 0; font-size: var(--fs-lg, 1.125rem); line-height: 1.3; }
+.rowMeta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin: 0; color: var(--text-muted); font-size: var(--fs-sm); }
+
+.urgent {
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--r-pill);
+  background: var(--c-kunyit);
+  color: var(--c-bottle);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+}
+.cat { color: var(--text-muted); font-size: var(--fs-xs); font-weight: 600; }
+
+.rowSide {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 1.25rem;
+  align-items: start;
+  margin: 0;
+  text-align: right;
+}
+.rowSide dt, .facts dt { color: var(--text-muted); font-size: var(--fs-xs); }
+.rowSide dd, .facts dd { margin: 0.1rem 0 0; font-weight: 700; font-size: var(--fs-sm); }
+[data-overdue] dt, [data-overdue] dd { color: var(--c-danger); }
+
+/* Detail */
+.back { margin: 0 0 0.75rem; font-size: var(--fs-sm); }
+.back a::before { content: '‹ '; }
+.detailHead { display: grid; gap: 0.4rem; }
+.detailHead h1 { margin: 0.2rem 0 0; }
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+
+.thread { display: grid; gap: 0.75rem; }
+
+.msg {
+  max-width: 85%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  border-top-left-radius: 4px;
+  background: var(--surface);
+}
+.msg[data-mine] {
+  justify-self: end;
+  border-color: transparent;
+  border-radius: var(--r-lg);
+  border-top-right-radius: 4px;
+  background: var(--c-bottle);
+  color: #fff;
+}
+.msg[data-author='admin'] { border-color: color-mix(in srgb, var(--c-kunyit) 55%, transparent); background: var(--c-kunyit-soft); color: var(--text); }
+.msg header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; margin-bottom: 0.35rem; font-size: var(--fs-xs); }
+.msg header span { opacity: 0.7; }
+.msg header time { margin-left: auto; opacity: 0.7; }
+.msg p { margin: 0; white-space: pre-wrap; line-height: 1.55; }
+
+.event {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 0.4rem;
+  margin: 0.25rem 0;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+.event time { opacity: 0.8; }
+.event time::before { content: '('; }
+.event time::after { content: ')'; }
+
+.closedNote {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.aside { display: grid; gap: 1rem; position: sticky; top: 1rem; }
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem 1rem;
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border-radius: var(--r-lg);
+  background: var(--tegel), var(--c-bottle);
+  color: #fff;
+}
+.facts dt { color: rgb(255 255 255 / 0.7); }
+.facts a { color: var(--c-kunyit); }
+.facts [data-overdue] dt, .facts [data-overdue] dd { color: #ffb4a8; }
+
+.action {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.action h2 { margin: 0; font-size: var(--fs-lg, 1.125rem); }
+.hint { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); }
+.buttons { display: grid; gap: 0.5rem; }
+.priority { margin: 0; padding: 0; border: 0; }
+
+@media (max-width: 860px) {
+  .detail { grid-template-columns: 1fr; }
+  .aside { position: static; order: -1; }
+}
+@media (max-width: 640px) {
+  .row { grid-template-columns: 1fr; gap: 0.75rem; }
+  .rowSide { justify-content: start; text-align: left; }
+  .msg { max-width: 100%; }
+}

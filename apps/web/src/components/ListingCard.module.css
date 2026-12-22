@@ -1,0 +1,124 @@
+/* Kartu kos: tanpa bayangan; foto menjadi pusat, info tersusun rapat di bawahnya. */
+.card {
+  min-width: 0;
+}
+
+.link {
+  display: block;
+  text-decoration: none;
+}
+
+.photo {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-lg);
+}
+
+.link:hover .photo img {
+  transform: scale(1.035);
+}
+
+.body {
+  padding: 0.9rem 0.15rem 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.name {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.link:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.type {
+  flex: none;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  border: 1px solid var(--line);
+  padding: 0.05rem 0.5rem;
+  border-radius: var(--r-sm);
+}
+
+.where {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.price {
+  margin-top: 0.35rem;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.per {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  margin-top: 0.15rem;
+}
+
+.available {
+  color: var(--c-leaf);
+  font-weight: 600;
+}
+
+.full {
+  color: var(--text-muted);
+}
+
+.rating {
+  color: var(--text);
+}
+
+.count {
+  color: var(--text-muted);
+}
+
+.line {
+  height: 14px;
+  border-radius: var(--r-sm);
+}
+
+.shimmer {
+  background: linear-gradient(90deg, var(--skeleton-a) 0%, var(--skeleton-b) 50%, var(--skeleton-a) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.distance {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--c-leaf);
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.6rem 0.15rem 0;
+}

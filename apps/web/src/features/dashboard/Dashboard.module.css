@@ -1,0 +1,464 @@
+.layout {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  padding-block: 1.75rem 5rem;
+  min-height: calc(100vh - 72px);
+}
+
+/* Sidebar hijau botol bermotif tegel: identitas yang sama dengan beranda. */
+.side {
+  position: sticky;
+  top: 5.5rem;
+  align-self: start;
+  /* Sidebar menggulir sendiri bila menunya lebih tinggi dari layar; konten utama tidak ikut bergeser. */
+  max-height: calc(100vh - 6.5rem);
+  max-height: calc(100dvh - 6.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  padding: 1.1rem 0.85rem 0.9rem;
+  border-radius: var(--r-lg);
+  background: var(--tegel), var(--c-bottle);
+  color: #fff;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 0.35rem 1rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--r-md);
+  background: var(--c-kunyit);
+  color: var(--c-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-lg);
+}
+
+.whoText {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.whoText b {
+  overflow-wrap: anywhere;
+}
+
+.whoText span {
+  color: rgb(255 255 255 / 0.65);
+  font-size: var(--fs-xs);
+}
+
+.nav {
+  display: grid;
+  gap: 1rem;
+}
+
+.navGroup {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.navTitle {
+  margin: 0 0 0.25rem;
+  padding: 0 0.6rem;
+  font-size: var(--fs-xs);
+  color: rgb(255 255 255 / 0.5);
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--r-md);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: var(--fs-sm);
+  color: rgb(255 255 255 / 0.8);
+}
+
+.nav a:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.nav a[aria-current='page'] {
+  color: var(--text);
+  background: var(--c-page);
+  font-weight: 700;
+}
+
+.navBadge {
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.35rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--c-kunyit);
+  color: var(--c-ink);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.logout {
+  justify-self: start;
+  padding: 0.45rem 0.65rem;
+  border: 0;
+  background: none;
+  color: rgb(255 255 255 / 0.6);
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.logout:hover {
+  color: #fff;
+}
+
+.main {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* kolom implisit "auto" bisa lebih lebar dari layar HP */
+  align-content: start;
+  gap: 2.5rem;
+}
+
+/* Bagian halaman */
+.pageTitle {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+}
+
+.lede {
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+
+.section {
+  display: grid;
+  gap: 1rem;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sectionTitle {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.panel {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.narrow {
+  max-width: 520px;
+}
+
+/* Angka ringkasan: satu baris, dibatasi garis, bukan kartu-kartu */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  border-block: 1px solid var(--line);
+}
+
+.figure {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1.1rem 1.25rem 1.1rem 0;
+}
+
+.figure + .figure {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--line);
+}
+
+.figure b {
+  font-size: clamp(1.2rem, 0.9rem + 0.9vw, var(--fs-xl));
+  overflow-wrap: anywhere;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.figure span {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* Tabel */
+.tableWrap {
+  position: relative; /* menahan .visually-hidden (absolute) di dalam area scroll */
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.table td small {
+  display: block;
+  color: var(--text-muted);
+}
+
+.right,
+.table .right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Status */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--c-cement);
+}
+
+.badgePending {
+  composes: badge;
+  background: var(--tone-wait-bg);
+  color: var(--tone-wait-fg);
+}
+
+.badgeActive {
+  composes: badge;
+  background: var(--c-leaf-soft);
+  color: var(--tone-good-fg);
+}
+
+.badgeDanger {
+  composes: badge;
+  background: var(--tone-bad-bg);
+  color: var(--c-danger);
+}
+
+/* Daftar pesanan penyewa */
+.bookings {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.booking {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.booking > span {
+  align-self: start;
+  justify-self: start;
+}
+
+.booking h3 {
+  font-size: var(--fs-lg);
+}
+
+.booking h3 a {
+  text-decoration: none;
+}
+
+.booking h3 a:hover {
+  text-decoration: underline;
+}
+
+.meta {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.bookingFacts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.bookingFacts div {
+  display: grid;
+}
+
+.bookingFacts dt {
+  color: var(--text-muted);
+}
+
+.bookingFacts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.empty {
+  padding: 2rem;
+  border: 1.5px dashed var(--field-border);
+  border-radius: var(--r-lg);
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.toolbar {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.toolbar > * {
+  flex: 0 1 auto;
+}
+
+.rowActions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.sessionList {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sessionList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sessionList li:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 820px) {
+  .layout {
+    /* minmax(0, …): isi yang lebar (tabel, filter tanggal) tidak boleh melebarkan halaman */
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 1rem;
+  }
+  .side {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    gap: 0.6rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0.8rem;
+  }
+  .who {
+    padding: 0;
+    border: 0;
+  }
+  .logout {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .nav {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .navGroup {
+    display: contents;
+  }
+  .navTitle {
+    display: none;
+  }
+  .nav a {
+    flex: none;
+    white-space: nowrap;
+  }
+  .figure + .figure {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .figures {
+    grid-template-columns: 1fr 1fr;
+  }
+  .booking {
+    grid-template-columns: 1fr;
+  }
+}
+
+.changeList {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
+.changeList s { color: var(--text-muted); }
+.changeList b { color: var(--text); }

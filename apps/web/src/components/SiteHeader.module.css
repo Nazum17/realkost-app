@@ -1,0 +1,303 @@
+.header {
+  position: relative;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Menu terbuka: di atas semua lapisan halaman (kepala pencarian 1000, pil filter 1100, tombol peta 1200). */
+.menuOpen {
+  z-index: 1300;
+}
+
+.overlay {
+  background: var(--c-bottle);
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  color: var(--c-white);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  height: 72px;
+}
+
+.brand {
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 1.75rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.nav a {
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity var(--dur-fast);
+}
+
+.nav a:hover,
+.nav a[aria-current='page'] {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+.actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.signin {
+  text-decoration: none;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  text-decoration: none;
+  background: var(--c-kunyit);
+  color: var(--c-ink);
+  padding: 0.6rem 1.05rem;
+  border-radius: var(--r-md);
+  font-weight: 700;
+  transition: background var(--dur-fast);
+}
+
+.cta:hover {
+  background: var(--c-kunyit-strong);
+}
+
+.overlay .cta {
+  background: var(--c-kunyit);
+  color: var(--c-ink);
+}
+
+.overlay .cta:hover {
+  background: #f3bd4c;
+}
+
+.ctaIcon {
+  flex: none;
+}
+
+/* Tombol menu: ubin berbingkai seperti saklar tema; hanya tampil di layar sempit. */
+.menuButton {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color var(--dur-fast);
+}
+
+.menuButton:hover,
+.menuButton[aria-expanded='true'] {
+  border-color: var(--c-kunyit);
+}
+
+.menuButton:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.menuOnDark {
+  border-color: rgb(255 255 255 / 0.28);
+}
+
+.bars {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 14px;
+}
+
+.bars i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast);
+}
+
+.bars i:nth-child(1) { top: 0; }
+.bars i:nth-child(2) { top: 6px; width: 70%; }
+.bars i:nth-child(3) { top: 12px; }
+
+.bars[data-open='true'] i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.bars[data-open='true'] i:nth-child(2) { opacity: 0; }
+.bars[data-open='true'] i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* Panel menu di bawah header (layar sempit). Selalu berlatar permukaan biasa supaya terbaca di header gelap. */
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-2);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelNav {
+  display: grid;
+  padding: 0.5rem 0;
+}
+
+.panelNav a {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.panelNav a[aria-current='page'] {
+  color: var(--ink-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--c-kunyit);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.panelFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0 1.25rem;
+}
+
+.panelPrimary,
+.panelSecondary {
+  flex: 1 1 8rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--r-md);
+  text-align: center;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.panelPrimary {
+  background: var(--c-bottle);
+  color: var(--c-white);
+}
+
+.panelSecondary {
+  border: 1.5px solid var(--line);
+}
+
+.themeRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel:not([hidden]) {
+    animation: drop var(--dur-fast) var(--ease-out);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (min-width: 901px) {
+  .panel {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav,
+  .wideOnly {
+    display: none;
+  }
+  .menuButton {
+    display: inline-grid;
+  }
+  .inner {
+    gap: 1rem;
+    height: 64px;
+  }
+  .actions {
+    gap: 0.6rem;
+  }
+  .cta {
+    padding: 0.55rem 0.85rem;
+  }
+}
+
+/* Layar sangat sempit: tombol cari jadi ikon saja (nama tetap terbaca pembaca layar lewat label). */
+@media (max-width: 350px) {
+  .ctaText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .cta {
+    padding: 0.55rem 0.7rem;
+  }
+}
+
+.account {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--c-lamp);
+  color: var(--c-night);
+  font-weight: 800;
+}
+
+.account:hover .accountName {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .accountName {
+    display: none;
+  }
+}

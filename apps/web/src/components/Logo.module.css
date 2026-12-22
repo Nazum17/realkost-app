@@ -1,0 +1,41 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ink-strong);
+}
+
+.light {
+  color: var(--c-white);
+}
+
+.word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.32rem;
+  letter-spacing: -0.035em;
+}
+
+.tile {
+  fill: var(--c-bottle);
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.light .tile {
+  fill: var(--c-bottle-2);
+}
+
+.arc {
+  fill: none;
+  stroke: var(--c-bata);
+  stroke-width: 2;
+}
+
+.light .arc {
+  stroke: #e7b8a8;
+}
+
+.lit {
+  fill: var(--c-kunyit);
+}

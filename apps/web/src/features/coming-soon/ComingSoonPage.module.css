@@ -1,0 +1,36 @@
+.page {
+  padding-block: clamp(5rem, 12vw, 9rem);
+  max-width: 720px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.body {
+  margin: 1rem 0 2rem;
+  color: var(--text-muted);
+  font-size: var(--fs-lg);
+  max-width: 52ch;
+}
+
+.body b {
+  color: var(--text);
+}
+
+.cta {
+  display: inline-block;
+  padding: 0.9rem 1.4rem;
+  border-radius: var(--r-pill);
+  background: var(--c-lamp);
+  color: var(--c-night);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: var(--c-lamp-strong);
+}

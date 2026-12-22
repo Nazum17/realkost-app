@@ -1,0 +1,164 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--fs-md) / var(--lh-body) var(--font);
+  font-feature-settings: 'tnum' 0;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  color: var(--text);
+}
+
+h4 {
+  font-weight: 700;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Baris tab/navigasi yang digulir horizontal di layar sempit: tepi kanan memudar sebagai tanda
+ * masih ada pilihan lain; padding akhir memberi ruang agar item terakhir bisa digeser keluar dari area pudar.
+ */
+.scroll-hint {
+  scrollbar-width: none;
+}
+.scroll-hint::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 820px) {
+  .scroll-hint {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+    padding-right: 2.5rem;
+  }
+}
+
+/* ---- Komponen bersama ringan ---- */
+
+/* Pita bermotif tegel di atas permukaan hijau botol. */
+.tegel-band {
+  background-color: var(--c-bottle);
+  background-image: var(--tegel);
+  background-size: 56px 56px;
+  color: var(--c-white);
+}
+
+/* Pembatas motif tegel tipis antar-bagian. */
+.tegel-rule {
+  height: 14px;
+  border: 0;
+  margin: 0;
+  background:
+    radial-gradient(circle at 7px 7px, var(--c-bata) 2.5px, transparent 3px) 0 0 / 28px 14px,
+    linear-gradient(var(--c-line), var(--c-line)) 0 50% / 100% 1px no-repeat;
+  opacity: 0.8;
+}
+
+::selection {
+  background: var(--c-kunyit-soft);
+  color: var(--c-ink);
+}
+
+/* Tema gelap: ubin peta OpenStreetMap diredupkan agar tidak menyilaukan (data peta tetap sama). */
+:root[data-theme='dark'] .leaflet-tile-pane {
+  filter: brightness(0.72) contrast(1.08) saturate(0.85);
+}
+
+:root[data-theme='dark'] .leaflet-container {
+  background: var(--map-bg);
+}
+
+:root[data-theme='dark'] .leaflet-control-attribution,
+:root[data-theme='dark'] .leaflet-bar a {
+  background: var(--surface);
+  color: var(--text);
+}
+
+:root[data-theme='dark'] .leaflet-control-attribution a {
+  color: var(--ink-strong);
+}
+
+
+:root[data-theme='dark'] .leaflet-popup-content-wrapper,
+:root[data-theme='dark'] .leaflet-popup-tip {
+  background: var(--surface-2);
+  color: var(--text);
+}

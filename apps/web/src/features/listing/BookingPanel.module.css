@@ -1,0 +1,336 @@
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+/* Kepala panel: harga di atas bidang hijau botol bermotif tegel. */
+.top {
+  padding: 1.1rem 1.25rem 1rem;
+  background: var(--tegel), var(--c-bottle);
+  color: #fff;
+}
+
+.price {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.price b {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  letter-spacing: -0.02em;
+}
+
+.from,
+.per {
+  color: rgb(255 255 255 / 0.75);
+  font-size: var(--fs-sm);
+}
+
+.room {
+  margin: 0.2rem 0 0;
+  font-size: var(--fs-sm);
+  color: rgb(255 255 255 / 0.8);
+}
+
+.room b { color: var(--c-kunyit); }
+
+.body {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.field legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+}
+
+.field small {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.field input,
+.field textarea {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font: inherit;
+  font-weight: 500;
+  min-width: 0;
+}
+
+.field textarea { resize: vertical; }
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-color: var(--ink-strong);
+  box-shadow: 0 0 0 3px rgb(233 168 37 / 0.45);
+}
+
+.durations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.duration {
+  flex: 1 0 auto;
+  min-width: 3.4rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.duration:hover:not(:disabled) { border-color: var(--ink-strong); }
+
+.duration[aria-checked='true'] {
+  background: var(--c-bottle);
+  border-color: var(--ink-strong);
+  color: #fff;
+}
+
+.duration:disabled { cursor: not-allowed; opacity: 0.55; }
+
+.period {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: -0.2rem 0 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.periodLine {
+  flex: 1;
+  height: 0;
+  border-top: 2px dotted var(--c-bottle-3);
+}
+
+/* Rincian bayar ala struk: garis putus-putus, total tegas. */
+.summary {
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--c-bottle-3);
+  border-radius: var(--r-md);
+  background: var(--c-page);
+}
+
+.summary h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+
+.summaryLead {
+  margin: 0.1rem 0 0.6rem;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.summary dl {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.summary dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--fs-sm);
+}
+
+.summary dt { color: var(--text-muted); }
+.summary dt small { font-size: var(--fs-xs); }
+.summary dd { margin: 0; font-weight: 600; }
+
+.summary .grand {
+  margin-top: 0.3rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-md);
+}
+
+.summary .grand dt { color: var(--text); font-weight: 700; }
+.summary .grand dd { font-weight: 800; color: var(--ink-strong); }
+
+.later {
+  margin: 0.6rem 0 0;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.later b { color: var(--text); }
+
+.contract {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.6rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--line);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.contract b { color: var(--text); }
+
+.agree {
+  display: flex;
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.agree input {
+  margin-top: 0.15rem;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--c-bottle);
+  flex: none;
+}
+
+.cta {
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--c-kunyit);
+  color: var(--c-ink);
+  font: inherit;
+  font-weight: 800;
+  padding: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--c-kunyit-strong);
+  transition: transform var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.cta:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 0 var(--c-kunyit-strong); }
+.cta:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--c-kunyit-strong); }
+
+.cta:disabled {
+  background: var(--c-cement);
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.note {
+  margin: -0.3rem 0 0;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.alert {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--r-md);
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+  font-size: var(--fs-sm);
+}
+
+.clash {
+  display: grid;
+  gap: 0.5rem;
+  background: var(--c-kunyit-soft);
+  color: var(--text);
+}
+.clash p { margin: 0; }
+.altDate {
+  justify-self: start;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--ink-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink-strong);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.altDate:hover { background: var(--c-bottle); color: #fff; }
+
+/* Kotak pemilik + tombol chat internal. */
+.ownerBox {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.ownerBox .alert { grid-column: 1 / -1; }
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--c-bata);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.ownerText {
+  display: grid;
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+}
+
+.ownerText span {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.chat {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--ink-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink-strong);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chat:hover:not(:disabled) { background: var(--c-bottle); color: #fff; }
+.chat:disabled { opacity: 0.6; cursor: progress; }
+
+.owner {
+  margin: 0;
+  padding: 0.8rem 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}

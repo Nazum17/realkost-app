@@ -1,0 +1,377 @@
+/* ---------- Hero: papan kunci kamar ---------- */
+.hero {
+  background: var(--tegel), var(--c-bottle);
+  color: var(--c-white);
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(3.5rem, 7vw, 5.5rem);
+  overflow: hidden;
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.4rem, 1.3rem + 4.2vw, 4.75rem);
+  line-height: var(--lh-tight);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  max-width: 13ch;
+  text-wrap: balance;
+  color: #fff;
+}
+
+.lede {
+  margin: 1.5rem 0 2rem;
+  max-width: 48ch;
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.84);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.cta,
+.ctaDark {
+  display: inline-block;
+  padding: 0.95rem 1.5rem;
+  border-radius: var(--r-pill);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.cta {
+  background: var(--c-kunyit);
+  color: var(--c-ink);
+  border-radius: var(--r-md);
+  box-shadow: 0 3px 0 var(--c-kunyit-strong);
+}
+
+.cta:hover {
+  background: var(--c-lamp-strong);
+}
+
+.secondary {
+  color: var(--c-white);
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+.note {
+  margin: 1.5rem 0 0;
+  max-width: 52ch;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--c-lamp);
+  background: rgb(255 255 255 / 0.06);
+  color: rgb(255 255 255 / 0.9);
+  font-size: var(--fs-sm);
+}
+
+/* Papan: deretan kait dengan gantungan kunci. Titik "lampu" menyala bergiliran saat dimuat. */
+.board {
+  margin: 0;
+  justify-self: end;
+  width: min(100%, 460px);
+}
+
+.hooks {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.25rem 1.25rem;
+  padding: 2rem 1.5rem 2.25rem;
+  border-radius: var(--r-lg);
+  background: var(--c-night-2);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.key {
+  display: grid;
+  justify-items: center;
+}
+
+.ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid rgb(255 255 255 / 0.45);
+  margin-bottom: -6px;
+  position: relative;
+  z-index: 1;
+}
+
+.tag {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.9rem 0.5rem 0.75rem;
+  border-radius: 12px 12px 22px 22px;
+  background: var(--c-chalk);
+  color: var(--ink-strong);
+}
+
+.room {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.lamp {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c-cement);
+  animation: light-on 0.5s var(--ease-out) both;
+  animation-delay: calc(0.35s + var(--i) * 0.14s);
+}
+
+.keyLabel {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.key[data-state='free'] .lamp {
+  --lit: var(--c-leaf);
+}
+.key[data-state='wait'] .lamp {
+  --lit: var(--c-lamp-strong);
+}
+.key[data-state='taken'] .lamp {
+  --lit: var(--c-bottle);
+}
+.key[data-state='fix'] .lamp {
+  --lit: var(--c-bata);
+}
+
+@keyframes light-on {
+  from {
+    background: var(--c-cement);
+    box-shadow: none;
+  }
+  to {
+    background: var(--lit);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--lit) 22%, transparent);
+  }
+}
+
+.caption {
+  margin-top: 0.75rem;
+  font-size: var(--fs-xs);
+  color: rgb(255 255 255 / 0.6);
+  text-align: right;
+}
+
+/* ---------- Bagian ---------- */
+.section {
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+
+.sectionHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 3rem;
+  align-items: end;
+}
+
+.h2 {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.02em;
+}
+
+.sectionLede {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--text-muted);
+}
+
+/* Alur verifikasi: memang berurutan, jadi diberi nomor. */
+.flow {
+  list-style: none;
+  counter-reset: flow;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 3rem 0 0;
+  padding: 0;
+}
+
+.flow li {
+  counter-increment: flow;
+  position: relative;
+  padding: 1.5rem 1.5rem 0 0;
+  border-top: 2px solid var(--line);
+}
+
+.flow li::before {
+  content: counter(flow);
+  position: absolute;
+  top: -1rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--ink-strong);
+  font-weight: 800;
+  font-size: var(--fs-sm);
+}
+
+.flow li:last-child::before {
+  background: var(--c-leaf);
+  border-color: var(--c-leaf);
+  color: var(--c-white);
+}
+
+.flow h3 {
+  margin: 0.75rem 0 0.5rem;
+  font-size: var(--fs-lg);
+}
+
+.flow p {
+  margin: 0;
+  max-width: 30ch;
+  color: var(--text-muted);
+}
+
+/* Batas waktu pengajuan */
+.clock {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin: 2.5rem 0 0;
+}
+
+.timeline dt {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.timeline dt :global(.num) {
+  font-size: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink-strong);
+  letter-spacing: -0.03em;
+}
+
+.timeline > div:last-child dt {
+  font-size: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--c-leaf);
+  letter-spacing: -0.03em;
+}
+
+.timeline dd {
+  margin: 0.75rem 0 0;
+  max-width: 36ch;
+}
+
+/* Persiapan */
+.prep {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem 4rem;
+  align-items: end;
+}
+
+.checklist {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+  max-width: 64ch;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 3px;
+  border: 2px solid var(--c-leaf);
+}
+
+.ctaDark {
+  background: var(--c-night);
+  color: var(--c-white);
+}
+
+.ctaDark:hover {
+  background: var(--c-night-2);
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 960px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+  }
+  .board {
+    justify-self: start;
+  }
+  .flow {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .sectionHead,
+  .prep {
+    grid-template-columns: 1fr;
+  }
+  .flow,
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+  .flow li {
+    padding-right: 0;
+  }
+  .hooks {
+    gap: 1.75rem 0.75rem;
+    padding: 1.5rem 1rem 1.75rem;
+  }
+  .room {
+    font-size: 1.4rem;
+  }
+  .caption {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+}

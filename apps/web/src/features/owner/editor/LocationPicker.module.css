@@ -1,0 +1,78 @@
+.picker {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+/* Lapisan Leaflet (z-index hingga 1000) dikurung di sini agar tidak menimpa header atau baki. */
+.map {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  height: 320px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--c-cement);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.coords {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Pin CSS tanpa gambar: tetesan berwarna lampu dengan titik malam. */
+.pin {
+  background: none;
+  border: 0;
+}
+
+.pin span {
+  position: absolute;
+  left: 3px;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--ink-strong);
+  border-radius: 50% 50% 50% 0;
+  background: var(--c-lamp);
+  transform: translate(0, 13px) rotate(-45deg);
+  box-shadow: 0 4px 10px rgb(20 33 61 / 0.35);
+}
+
+.pin span::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--c-night);
+}
+
+@media (max-width: 640px) {
+  .map {
+    height: 260px;
+  }
+}

@@ -1,0 +1,750 @@
+/* ---------- Daftar kos pemilik ---------- */
+.listingList {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.listingRow {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) auto;
+  gap: 1.25rem 1.75rem;
+  align-items: start;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.listingCover {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--c-cement);
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.listingCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.listingMain {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.listingTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.listingTitle h2 {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.listingTitle a {
+  text-decoration: none;
+}
+
+.listingTitle a:hover {
+  text-decoration: underline;
+}
+
+.note {
+  font-size: var(--fs-sm);
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--c-danger);
+  background: var(--tone-bad-bg);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+
+.listingFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(110px, auto));
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.listingFacts dt {
+  color: var(--text-muted);
+}
+
+.listingFacts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ---------- Editor ---------- */
+.back {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.back::before {
+  content: '‹ ';
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.editorMain {
+  display: grid;
+  gap: 2.5rem;
+  min-width: 0;
+}
+
+.editorTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.block {
+  display: grid;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.sectionHint {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  max-width: 68ch;
+}
+
+.toast {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 5;
+  justify-self: start;
+  padding: 0.6rem 1rem;
+  border-radius: var(--r-md);
+  background: var(--c-night);
+  color: var(--c-white);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgb(20 33 61 / 0.2);
+}
+
+.fieldset {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.fieldset:disabled {
+  opacity: 0.7;
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.threeCols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.textarea {
+  min-height: 0;
+  resize: vertical;
+  font: inherit;
+  line-height: var(--lh-body);
+}
+
+.checkGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.6rem 1rem;
+}
+
+.typeChoice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.typeChoice label {
+  position: relative;
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid var(--field-border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.typeChoice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.typeChoice label:has(input:checked) {
+  border-color: var(--ink-strong);
+  box-shadow: inset 0 0 0 1px var(--c-night);
+}
+
+.typeChoice label:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.typeChoice span {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+/* ---------- Foto ---------- */
+.photoManager,
+.rooms {
+  display: grid;
+  gap: 1rem;
+}
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photoItem {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.photoItem img,
+.photoBroken {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  background: var(--c-cement);
+}
+
+.photoItem[aria-busy='true'] img {
+  opacity: 0.5;
+}
+
+.photoBroken {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-align: center;
+  border: 1.5px dashed var(--field-border);
+}
+
+.coverTag {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--r-sm);
+  background: var(--c-lamp);
+  color: var(--c-night);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.photoActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  font-size: var(--fs-xs);
+}
+
+.photoActions button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.photoActions button:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.photoActions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  text-decoration: none;
+}
+
+.photoActions .photoDelete {
+  margin-left: auto;
+  color: var(--c-danger);
+}
+
+.dropzone {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+  padding: 1.25rem 1.5rem;
+  border: 1.5px dashed var(--field-border-hover);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+
+.dropzone:hover,
+.dropzone:focus-within {
+  border-color: var(--ink-strong);
+  background: var(--note-bg);
+}
+
+.dropzone input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dropzone span {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.dropzone[aria-busy='true'] b::after {
+  content: '';
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-left: 0.5rem;
+  border-radius: 50%;
+  background: var(--c-lamp);
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+/* ---------- Panel "Siap tayang" (lampu) ---------- */
+.rail {
+  position: sticky;
+  top: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.railCard {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--r-lg);
+  background: var(--c-night);
+  color: var(--c-white);
+}
+
+.railTitle {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.railMeter {
+  margin-top: -0.6rem;
+  font-size: var(--fs-sm);
+  color: #b8c0d4;
+}
+
+.lamps {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+.lamps li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.lampDot {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  border: 1.5px solid #5d6b8f;
+  transition: background var(--dur-med), box-shadow var(--dur-med), border-color var(--dur-med);
+}
+
+.lampOff {
+  color: #b8c0d4;
+}
+
+.lampOn .lampDot {
+  border-color: var(--c-lamp);
+  background: var(--c-lamp);
+  box-shadow: 0 0 0 4px rgb(255 185 56 / 0.18), 0 0 14px rgb(255 185 56 / 0.65);
+}
+
+/* Kotak peringatan (latar terang) di dalam panel gelap tetap memakai warna teks gelap. */
+.railCard > div[class] {
+  color: var(--text);
+}
+
+.railNote {
+  font-size: var(--fs-sm);
+  color: #d5dae6;
+}
+
+.railCard button {
+  width: 100%;
+}
+
+.railCard button:disabled {
+  cursor: not-allowed;
+}
+
+.railDelete {
+  justify-self: start;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--c-danger);
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@keyframes pulse {
+  to { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lampDot { transition: none; }
+  .dropzone[aria-busy='true'] b::after { animation: none; }
+}
+
+@media (max-width: 1080px) {
+  .editor {
+    grid-template-columns: 1fr;
+  }
+  .rail {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Foto jadi banner di atas supaya tabel tipe kamar mendapat lebar penuh. */
+  .listingRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .listingCover {
+    aspect-ratio: 16 / 7;
+  }
+  .typeTable {
+    font-size: var(--fs-xs);
+  }
+  .listingFacts {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .twoCols,
+  .threeCols,
+  .typeChoice {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Pesanan masuk ---------- */
+.filterTabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.filterTabs button {
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 transparent;
+}
+
+.filterTabs button[aria-selected='true'] {
+  color: var(--text);
+  box-shadow: inset 0 -3px 0 var(--c-lamp);
+}
+
+.requestList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.request {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.6fr) auto auto;
+  gap: 0.75rem 1.5rem;
+  align-items: start;
+  padding: 1.1rem 0 1.1rem 1rem;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  font-size: var(--fs-sm);
+}
+
+/* Pengajuan yang menunggu jawaban ditandai garis "lampu". */
+.requestNew {
+  border-left-color: var(--c-lamp);
+  background: linear-gradient(90deg, var(--note-bg), transparent 40%);
+}
+
+.requestWho,
+.requestWhat,
+.requestState {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.requestWho span,
+.requestWhat span:last-of-type {
+  color: var(--text-muted);
+}
+
+.requestState {
+  justify-items: end;
+  text-align: right;
+}
+
+.requestState small {
+  color: var(--text-muted);
+}
+
+.requestNote {
+  margin-top: 0.25rem;
+  color: var(--text);
+  font-style: normal;
+}
+
+.requestActions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.requestFoot {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+}
+
+/* ---------- Ulasan ---------- */
+.reviewList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviewRow {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.reviewHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+}
+
+.reviewStars {
+  color: var(--c-lamp-strong);
+  letter-spacing: 0.1em;
+}
+
+.reviewStars span {
+  color: var(--c-cement);
+}
+
+.reply {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--ink-strong);
+  background: var(--surface);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  font-size: var(--fs-sm);
+}
+
+.replyForm {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 640px;
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (max-width: 820px) {
+  .request {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .requestWhat {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .requestActions {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Tabel kamar: bila wadahnya sempit (HP, atau kolom editor di samping panel kesiapan) tiap kamar ditumpuk
+   jadi blok, label kolom pindah ke depan nilai. */
+.roomWrap {
+  container: rooms / inline-size;
+}
+@container rooms (max-width: 640px) {
+  .roomTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .roomTable,
+  .roomTable tbody,
+  .roomTable tr,
+  .roomTable td {
+    display: block;
+  }
+  .roomTable tr {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .roomTable tr:last-child {
+    border-bottom: 0;
+  }
+  .roomTable td,
+  .roomTable tr:last-child td {
+    padding: 0.2rem 0;
+    border: 0;
+    text-align: left;
+  }
+  .roomTable td[data-label] {
+    text-align: left;
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .roomTable td[data-label]::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+  }
+  .roomTable td:first-child {
+    margin-bottom: 0.35rem;
+  }
+  .roomTable td:last-child {
+    margin-top: 0.6rem;
+  }
+}
+
+/* ---- arsip listing (0015) */
+.archivedBox {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 0.95rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  background: var(--tone-wait-bg);
+  color: var(--tone-wait-fg);
+  font-size: 0.9rem;
+}
+.archivedBox button { justify-self: start; margin-top: 0.25rem; }
+.impactList {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.75rem 0 1rem;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+}
+
+.roomType {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: var(--r-pill);
+  background: var(--note-bg);
+  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  vertical-align: middle;
+}
+.occCell { display: grid; gap: 0.2rem; justify-items: start; }
+
+.typeScroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.typeTable {
+  width: 100%;
+  max-width: 34rem;
+  margin-top: 0.6rem;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+}
+.typeTable th, .typeTable td { padding: 0.3rem 0.5rem 0.3rem 0; text-align: left; border-bottom: 1px solid var(--line); }
+.typeTable thead th { color: var(--text-muted); font-weight: 600; }
+.typeTable td.num, .typeTable th.num { text-align: right; }
+.typeTable tbody th { font-weight: 600; color: var(--text); }

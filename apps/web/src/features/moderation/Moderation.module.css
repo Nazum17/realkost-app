@@ -1,0 +1,228 @@
+.back {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.back::before {
+  content: '‹ ';
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tabs button span {
+  min-width: 1.5rem;
+  padding: 0 0.4rem;
+  border-radius: var(--r-pill);
+  background: var(--c-cement);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+.tabs button[aria-selected='true'] {
+  color: var(--text);
+  box-shadow: inset 0 -3px 0 var(--c-lamp);
+}
+
+.wait {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Detail ---------- */
+.detail {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+/* Bilah keputusan menempel di atas saat menggulir, supaya moderator tidak perlu kembali ke atas. */
+.decisionBar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.decisionActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.detailMain {
+  display: grid;
+  gap: 2.25rem;
+  min-width: 0;
+}
+
+.detailMain section {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.detailSide {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.sideTitle {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photoGrid img,
+.noPhoto {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  background: var(--c-cement);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0;
+}
+
+.noPhoto {
+  padding: 0.5rem;
+}
+
+.copy h3 {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+}
+
+.copy p {
+  white-space: pre-line;
+  max-width: 70ch;
+}
+
+.history {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+.history li {
+  display: grid;
+  gap: 0.1rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--line);
+}
+
+.history span {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.history q {
+  font-style: normal;
+}
+
+/* ---------- Laporan ulasan ---------- */
+.reports {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.report {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.reportHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+}
+
+.reviewQuote {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  max-width: 72ch;
+}
+
+.reviewQuote span {
+  color: var(--c-lamp-strong);
+  letter-spacing: 0.1em;
+}
+
+.resolution {
+  font-size: var(--fs-sm);
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+@media (max-width: 960px) {
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+}

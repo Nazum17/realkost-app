@@ -1,0 +1,160 @@
+/*
+ * RealKost — design tokens, arah visual "Tegel & Kunci".
+ *
+ * Ide: kos lama Indonesia — lantai tegel bermotif, kusen hijau botol, papan nama dicat tangan,
+ * gantungan kunci kamar bernomor — dengan layanan yang rapi dan modern.
+ *  - Hijau botol mendominasi (header di hero, footer, sidebar dasbor).
+ *  - Kunyit hanya untuk tindakan utama (CTA) dan sorotan; hijau daun khusus "tersedia/lunas";
+ *    merah hanya untuk "terlambat/gagal". Bata dipakai untuk motif & penanda kos putri.
+ *  - Judul: Bricolage Grotesque (nuansa papan nama lama). Teks: Plus Jakarta Sans (font kota Jakarta).
+ * Nama variabel lama (--c-night, --c-lamp, …) dipertahankan agar seluruh halaman ikut berganti tema.
+ */
+:root {
+  /* Warna dasar */
+  --c-bottle: #1e3b33;     /* Hijau botol: permukaan gelap, tombol sekunder gelap */
+  --c-bottle-2: #2b4f45;
+  --c-bottle-3: #3d6659;
+  --c-ink: #17211d;        /* Tinta: teks utama */
+  --c-page: #f1f2ec;       /* Semen muda: latar halaman */
+  --c-white: #ffffff;
+  --c-kunyit: #e9a825;     /* Kunyit: CTA & sorotan (teks gelap di atasnya) */
+  --c-kunyit-strong: #cf8f12;
+  --c-kunyit-soft: #fbefd3;
+  --c-leaf: #2e7a4f;       /* Daun: tersedia / lunas */
+  --c-leaf-soft: #e2f0e6;
+  --c-bata: #b0472f;       /* Bata: motif tegel, penanda putri */
+  --c-bata-soft: #f6e3dc;
+  --c-tegel-blue: #2f5d8c; /* Biru tegel: penanda putra */
+  --c-plum: #6a4a7e;       /* Ungu: penanda campur */
+  --c-line-base: #dadfd5;
+  --c-muted-base: #56615b; /* teks sekunder (kontras ≥ 5:1 di atas latar) */
+  --c-danger: #b42318;
+  --c-danger-soft: #fbe4e1;
+
+  /* Nama lama → palet baru */
+  --c-night: var(--c-bottle);
+  --c-night-2: var(--c-bottle-2);
+  --c-chalk: var(--c-page);
+  --c-lamp: var(--c-kunyit);
+  --c-lamp-strong: var(--c-kunyit-strong);
+  --c-cement: var(--c-line-base);
+  --c-muted: var(--c-muted-base);
+
+  /* Peran */
+  --bg: var(--c-page);
+  --surface: var(--c-white);
+  --surface-2: #f7f8f3;
+  --text: var(--c-ink);
+  --text-muted: var(--c-muted-base);
+  --line: var(--c-line-base);
+  --focus: var(--c-kunyit-strong);
+  color-scheme: light;
+
+  /* Peran warna yang berganti per tema (lihat [data-theme='dark'] di bawah) */
+  --ink-soft: var(--c-bottle-3);   /* keterangan kecil berwarna hijau */
+  --ink-strong: var(--c-bottle);   /* judul, angka besar, garis aktif: hijau botol di tema terang */
+  --field-border: #c9c9c2;
+  --field-border-hover: #b9b9b1;
+  --placeholder: #8a909c;
+  --note-bg: #fff6e2;              /* catatan kunyit muda (peringatan ringan) */
+  --tone-wait-bg: #fff1d1;
+  --tone-wait-fg: #7a4f00;
+  --tone-good-bg: var(--c-leaf-soft);
+  --tone-good-fg: #1e5a40;
+  --tone-bad-bg: #fdf0ef;
+  --tone-bad-fg: var(--c-danger);
+  --tone-bad-line: #e9b8b3;
+  --tone-info-bg: #e8edf7;
+  --tone-info-fg: var(--c-tegel-blue);
+  --tone-neutral-fg: #3f4654;
+  --skeleton-a: #e7eae3;
+  --skeleton-b: #f3f5ef;
+  --map-bg: #dfe5dc;
+  --scrim: rgb(20 33 61 / 0.55);
+
+  /* Tipografi */
+  --font: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', var(--font);
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.1875rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: clamp(1.75rem, 1.25rem + 1.8vw, 2.375rem);
+  --fs-hero: clamp(2.5rem, 1.3rem + 4.6vw, 5rem);
+  --lh-tight: 1.02;
+  --lh-snug: 1.18;
+  --lh-body: 1.6;
+
+  /* Ruang & bentuk: sudut kecil seperti ubin, bukan kapsul di mana-mana */
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --maxw: 1240px;
+  --r-sm: 5px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(23 33 29 / 0.06), 0 2px 8px rgb(23 33 29 / 0.05);
+  --shadow-2: 0 10px 30px rgb(23 33 29 / 0.12);
+
+  /* Motif tegel kunci (dipakai hemat: hero, sidebar dasbor, pembatas) */
+  --tegel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.075' stroke-width='1.4'%3E%3Cpath d='M0 14A14 14 0 0 0 14 0M42 0a14 14 0 0 0 14 14M56 42a14 14 0 0 0-14 14M14 56A14 14 0 0 0 0 42'/%3E%3Cpath d='M28 12l16 16-16 16-16-16z'/%3E%3Ccircle cx='28' cy='28' r='4'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Gerak */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --dur-fast: 160ms;
+  --dur-med: 320ms;
+}
+
+/*
+ * Tema gelap "Kos Malam": lampu kunyit menyala di lorong hijau botol yang gelap.
+ * Bukan sekadar dibalik — latar memakai hijau-hitam (bukan abu netral), permukaan bertingkat,
+ * teks putih kapur hangat, judul hijau mint muda (turunan hijau botol), dan kunyit tetap jadi satu-satunya
+ * warna tindakan. Warna penanda (daun/merah/bata/biru/ungu) dinaikkan terangnya agar terbaca di latar gelap.
+ * --c-ink & --c-white sengaja TIDAK diubah: dipakai untuk teks di atas kunyit dan di atas hijau botol.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --c-bottle: #21443a;
+  --c-bottle-2: #2b5448;
+  --c-bottle-3: #3f6a5c;
+  --c-page: #0f1613;
+  --c-kunyit-soft: #3a2f14;
+  --c-leaf: #3f9a66;
+  --c-leaf-soft: #1a3325;
+  --c-bata: #c9614a;
+  --c-bata-soft: #3a231c;
+  --c-tegel-blue: #4a80b8;
+  --c-plum: #9470ad;
+  --c-line-base: #2b3833;
+  --c-muted-base: #a3afa8;
+  --c-danger: #e8655a;
+  --c-danger-soft: #3d1e1b;
+
+  --surface: #172019;
+  --surface-2: #1c2722;
+  --text: #e8ece5;
+  --focus: var(--c-kunyit);
+
+  --ink-strong: #cfe6d8;
+  --ink-soft: #8fb8a5;
+  --field-border: #3f4f48;
+  --field-border-hover: #56675f;
+  --placeholder: #7f8b85;
+  --note-bg: #30280f;
+  --tone-wait-bg: #3a2e12;
+  --tone-wait-fg: #f3c766;
+  --tone-good-bg: #1a3325;
+  --tone-good-fg: #8fd3a8;
+  --tone-bad-bg: #3b1f1c;
+  --tone-bad-fg: #ff9e93;
+  --tone-bad-line: #6e3a34;
+  --tone-info-bg: #1d2a3b;
+  --tone-info-fg: #9cc0e8;
+  --tone-neutral-fg: #c3cbc6;
+  --skeleton-a: #1d2823;
+  --skeleton-b: #26332d;
+  --map-bg: #1c2621;
+  --scrim: rgb(0 0 0 / 0.62);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.3);
+  --shadow-2: 0 10px 30px rgb(0 0 0 / 0.5);
+}

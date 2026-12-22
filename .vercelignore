@@ -1,0 +1,14 @@
+# Berkas yang tidak perlu diunggah ke Vercel (backend memakai apps/api + manifest workspace saja).
+.git
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+**/.dev.vars*
+**/*.dump
+backups
+docs
+tugas-database-technology
+apps/api/var
+apps/web/dist
+scripts/e2e

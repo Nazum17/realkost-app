@@ -1,0 +1,386 @@
+/* ---------- Hero: hijau botol bermotif tegel + papan kunci ---------- */
+.hero {
+  padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3.5rem, 7vw, 6rem);
+  overflow: hidden;
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.title {
+  color: var(--c-white);
+  font-size: var(--fs-hero);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  max-width: 13ch;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 1.25rem 0 1.75rem;
+  max-width: 52ch;
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  color: #d9e6df;
+}
+
+.copy > form {
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.25);
+}
+
+.chips {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chips a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: var(--r-md);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  background: rgb(0 0 0 / 0.12);
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+
+.chips a:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: var(--c-kunyit);
+}
+
+.chips span {
+  font-size: var(--fs-xs);
+  color: var(--c-kunyit);
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+  color: #d9e6df;
+  font-size: var(--fs-sm);
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--c-kunyit);
+}
+
+/* ---------- Papan kunci ---------- */
+.rack {
+  margin: 0;
+}
+
+.board {
+  position: relative;
+  padding: 1.1rem 1.1rem 1.4rem;
+  border-radius: var(--r-lg);
+  background:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.05) 0 2px, transparent 2px 22px),
+    linear-gradient(180deg, #8a5a35, #74482a);
+  box-shadow: inset 0 0 0 3px #5e3a22, 0 24px 50px rgb(0 0 0 / 0.35);
+}
+
+.boardSign {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 1rem;
+  padding: 0.3rem 0.9rem;
+  background: #f4ead2;
+  color: var(--c-bottle);
+  border: 2px solid #5e3a22;
+  border-radius: var(--r-sm);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.01em;
+}
+
+.hooks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem 0.8rem;
+}
+
+.key {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--c-ink);
+  transform-origin: 50% 0;
+  transform: rotate(calc((var(--i, 0) - 2.5) * 1.6deg));
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.key:hover,
+.key:focus-visible {
+  transform: rotate(0deg) translateY(3px);
+}
+
+.ring {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid #d8d3c4;
+  box-shadow: 0 1px 0 #3f2716;
+  margin-bottom: -4px;
+  z-index: 1;
+  background: #74482a;
+}
+
+.tag {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.65rem 0.55rem 0.6rem;
+  border-radius: 10px 10px 18px 18px;
+  background: var(--c-kunyit);
+  box-shadow: 0 6px 12px rgb(0 0 0 / 0.28), inset 0 -3px 0 rgb(0 0 0 / 0.12);
+  text-align: center;
+  font-size: var(--fs-xs);
+  line-height: 1.25;
+}
+
+.tag b {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag span {
+  color: #5b4a1f;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag .tagPrice {
+  color: var(--c-ink);
+  font-weight: 700;
+}
+
+.keySkeleton {
+  height: 96px;
+  border-radius: 10px 10px 18px 18px;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.rackNote {
+  margin-top: 0.8rem;
+  font-size: var(--fs-xs);
+  color: #b9cbc2;
+  text-align: center;
+}
+
+/* ---------- Bagian umum ---------- */
+.section {
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.h2 {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.sub {
+  margin-top: 0.35rem;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.more {
+  flex: none;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--ink-strong);
+  text-underline-offset: 5px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.75rem 1.25rem;
+}
+
+.error {
+  padding: 1rem 1.25rem;
+  border-radius: var(--r-md);
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+}
+
+/* ---------- Alur: urutan sungguhan, jadi bernomor ---------- */
+.steps {
+  padding-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.stepList {
+  list-style: none;
+  counter-reset: step;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.stepList li {
+  counter-increment: step;
+  padding: 1.5rem 1.4rem 1.6rem;
+  border-left: 1px solid var(--line);
+  position: relative;
+}
+
+.stepList li:first-child {
+  border-left: 0;
+}
+
+.stepList li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-bottom: 0.9rem;
+  border-radius: var(--r-sm);
+  background: var(--c-bottle);
+  color: var(--c-kunyit);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.stepList h3 {
+  font-size: var(--fs-lg);
+  margin-bottom: 0.4rem;
+}
+
+.stepList p {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Ajakan pemilik ---------- */
+.owner {
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--r-lg);
+  background: var(--c-kunyit-soft);
+  border: 1px solid #efd9a5;
+}
+
+.ownerBody {
+  margin-top: 0.5rem;
+  max-width: 60ch;
+  color: #4d4a3c;
+}
+
+.ownerCta {
+  flex: none;
+  text-decoration: none;
+  background: var(--c-bottle);
+  color: var(--c-white);
+  font-weight: 700;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--r-md);
+  transition: background var(--dur-fast);
+}
+
+.ownerCta:hover {
+  background: var(--c-bottle-2);
+}
+
+@media (max-width: 960px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+  }
+  .rack {
+    max-width: 460px;
+  }
+  .stepList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stepList li:nth-child(3) {
+    border-left: 0;
+  }
+  .stepList li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 560px) {
+  .hooks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hooks li:nth-child(n + 5) {
+    display: none;
+  }
+  .stepList {
+    grid-template-columns: 1fr;
+  }
+  .stepList li {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .stepList li:first-child {
+    border-top: 0;
+  }
+  .owner {
+    flex-direction: column;
+    align-items: start;
+  }
+  .sectionHead {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+/* Tema gelap: blok pemilik memakai kunyit gelap, teksnya ikut terang */
+:global(:root[data-theme='dark']) .owner {
+  border-color: #5a4720;
+}
+
+:global(:root[data-theme='dark']) .ownerBody {
+  color: var(--text-muted);
+}

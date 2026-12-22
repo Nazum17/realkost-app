@@ -1,0 +1,36 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-cement);
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+}
+
+.badge {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--c-night);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--r-sm);
+}
+
+/* Tanpa foto: bidang netral, bukan gambar pihak ketiga. */
+.empty {
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, rgb(20 33 61 / 0.04) 14px 15px),
+    var(--c-cement);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}

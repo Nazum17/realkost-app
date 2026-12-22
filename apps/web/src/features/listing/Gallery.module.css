@@ -1,0 +1,284 @@
+/* ---------- Kisi foto di halaman ---------- */
+.wrap { position: relative; }
+
+.gallery {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  height: clamp(260px, 40vw, 480px);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--c-cement);
+}
+
+.gallery[data-count='1'] { grid-template-columns: 1fr; }
+.gallery[data-count='2'] {
+  grid-template-columns: 1fr 1fr;
+  height: auto;
+}
+.gallery[data-count='2'] .cell { aspect-ratio: 3 / 2; }
+.gallery[data-count='3'] {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.gallery[data-count='3'] [data-slot='0'] { grid-row: span 2; }
+.gallery[data-count='5'] {
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.gallery[data-count='5'] [data-slot='0'] { grid-row: span 2; }
+
+.cell {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+}
+
+button.cell { cursor: zoom-in; }
+
+.img {
+  width: 100%;
+  height: 100%;
+}
+
+button.cell:hover .img img { transform: scale(1.03); }
+
+.cell:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.more {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(23 33 29 / 0.55);
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--fs-lg);
+}
+
+.allPhotos {
+  position: absolute;
+  right: 0.9rem;
+  top: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--text);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgb(23 33 29 / 0.25);
+}
+
+.allPhotos:hover { background: var(--c-kunyit-soft); }
+
+@media (max-width: 760px) {
+  /* Di ponsel: karusel geser dengan snap, satu foto hampir selebar layar. */
+  .gallery,
+  .gallery[data-count] {
+    display: flex;
+    height: auto;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: var(--r-md);
+    background: none;
+  }
+  .gallery::-webkit-scrollbar { display: none; }
+  .cell {
+    flex: 0 0 88%;
+    aspect-ratio: 3 / 2;
+    scroll-snap-align: start;
+    border-radius: var(--r-md);
+  }
+  .gallery[data-count='1'] .cell { flex-basis: 100%; }
+  .more { display: none; }
+  .allPhotos {
+    position: absolute;
+    top: 0.6rem;
+    bottom: auto;
+    right: 0.6rem;
+    padding: 0.35rem 0.6rem;
+    font-size: var(--fs-xs);
+  }
+}
+
+/* ---------- Penampil layar penuh ---------- */
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.viewer::backdrop {
+  background: rgb(14 26 22 / 0.96);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  font-size: var(--fs-sm);
+}
+
+.barName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.close {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.close:hover { background: rgb(255 255 255 / 0.12); }
+
+.figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: center;
+  margin: 0;
+  padding: 0 4.5rem;
+  min-height: 0;
+  touch-action: pan-y;
+}
+
+.figure img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--r-sm);
+  animation: fade 220ms var(--ease-out);
+}
+
+.credit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.6rem;
+  max-width: 64ch;
+  padding: 0.55rem 0 0.2rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.credit b { color: var(--c-kunyit); font-weight: 700; }
+.credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.credit a:hover { color: #fff; }
+.credit a:focus-visible { outline: 2px solid var(--c-kunyit); outline-offset: 2px; }
+
+.sampleNote {
+  margin: 0.55rem 0 0;
+  color: var(--c-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+@keyframes fade {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.arrow:hover { background: var(--c-kunyit); color: var(--c-ink); }
+.prev { left: 1rem; }
+.next { right: 1rem; }
+
+.strip {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: safe center;
+  overflow-x: auto;
+  padding: 0.75rem 1rem 1rem;
+  scrollbar-width: thin;
+}
+
+.stripItem {
+  flex: none;
+  width: 64px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: none;
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.stripItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stripItem[aria-current='true'] {
+  opacity: 1;
+  border-color: var(--c-kunyit);
+}
+
+.stripItem:hover { opacity: 1; }
+
+@media (max-width: 760px) {
+  .figure { padding: 0; }
+  .arrow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure img { animation: none; }
+  button.cell:hover .img img { transform: none; }
+}
