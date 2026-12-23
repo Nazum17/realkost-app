@@ -62,7 +62,7 @@ Taken directly from the running web application (more in [`docs/screenshots`](do
 
 ## Database (course deliverable)
 
-[`database/realkost.sql`](database/realkost.sql) is the SQL file of our final project report (written in Indonesian). It contains the 10-table normalized schema (DDL), the sample data (DML), the dataset reconstruction with functional dependency checks, and the advanced SQL part: views, GROUP BY / HAVING / JOIN queries, stored procedures, functions and triggers. Demonstrations that change data run inside a transaction that is rolled back. Run it on an empty PostgreSQL database:
+[`database/realkost.sql`](database/realkost.sql) is the SQL file of our final project report (written in Indonesian). It contains the 10-table normalized schema (DDL), the sample data (DML), the dataset reconstruction with functional dependency checks, and the advanced SQL part: views, GROUP BY / HAVING / JOIN queries, stored procedures, functions and triggers, plus the queries our lecturer assigned after the presentation. Demonstrations that change data run inside a transaction that is rolled back. Run it on an empty PostgreSQL database:
 
 ```bash
 createdb realkost_test

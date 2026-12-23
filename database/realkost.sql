@@ -1,5 +1,5 @@
 -- RealKost — Database Technology (LEC), file SQL gabungan (PostgreSQL 18, jalankan dengan psql).
--- Urutan: 1) DDL  2) DML (data contoh)  3) rekonstruksi dataset dan pemeriksaan FD  4) Advanced SQL (view, GROUP BY/HAVING/JOIN, procedure, function, trigger).
+-- Urutan: 1) DDL  2) DML (data contoh)  3) rekonstruksi dataset dan pemeriksaan FD  4) Advanced SQL (view, GROUP BY/HAVING/JOIN, procedure, function, trigger)  5) query dari dosen.
 -- Jalankan di database uji KOSONG, misalnya:  createdb realkost_test  &&  psql -d realkost_test -f database/realkost.sql
 -- Semua nama, e-mail (@example.com) dan nomor telepon pada data contoh adalah fiktif.
 
@@ -753,3 +753,70 @@ SELECT (SELECT COUNT(*) FROM owner) AS owners, (SELECT COUNT(*) FROM boardinghou
        (SELECT COUNT(*) FROM customerreview) AS reviews,
        (SELECT room_status FROM room WHERE room_id = 3) AS room_3_status,
        (SELECT booking_status FROM booking WHERE booking_id = 12) AS booking_12_status;
+
+-- =====================================================================
+-- BAGIAN 5 — QUERY DARI DOSEN SETELAH PRESENTASI
+-- =====================================================================
+
+-- RealKost — Query yang diberikan dosen setelah presentasi (PostgreSQL / PL/pgSQL)
+-- Pola soal mengikuti contoh laporan yang ditunjuk dosen (Group By + Having + Join dengan parameter),
+-- disesuaikan dengan studi kasus RealKost. Satu anggota mengerjakan satu soal (PIC).
+-- Setiap soal dibuat sebagai function berparameter, lalu dipanggil dengan nilai contoh.
+
+\echo '=== Qa. Kos yang kamarnya disewa lebih dari N bulan (PIC: Ahmad Najmi) ==='
+CREATE OR REPLACE FUNCTION fn_kos_disewa_lebih_dari(p_min_bulan INT)
+RETURNS TABLE (b_house_id INT, place_name VARCHAR, jumlah_booking BIGINT, total_bulan_disewa BIGINT)
+LANGUAGE sql STABLE AS $$
+  SELECT h.b_house_id, h.place_name, COUNT(b.booking_id), SUM(b.rent_duration)
+  FROM booking b
+  JOIN room r          ON r.room_id = b.room_id
+  JOIN boardinghouse h ON h.b_house_id = r.b_house_id
+  WHERE b.booking_status <> 'Cancelled'
+  GROUP BY h.b_house_id, h.place_name
+  HAVING SUM(b.rent_duration) > p_min_bulan
+  ORDER BY SUM(b.rent_duration) DESC, h.b_house_id;
+$$;
+SELECT * FROM fn_kos_disewa_lebih_dari(6);
+
+\echo '=== Qb. Kos dengan total pembayaran lunas lebih dari X rupiah (PIC: Daniel Christopher Runkat) ==='
+CREATE OR REPLACE FUNCTION fn_kos_pembayaran_lebih_dari(p_min_total NUMERIC)
+RETURNS TABLE (b_house_id INT, place_name VARCHAR, jumlah_pembayaran BIGINT, total_pembayaran NUMERIC)
+LANGUAGE sql STABLE AS $$
+  SELECT h.b_house_id, h.place_name, COUNT(p.payment_id), SUM(p.payment_total)
+  FROM payment p
+  JOIN booking b       ON b.booking_id = p.booking_id
+  JOIN room r          ON r.room_id = b.room_id
+  JOIN boardinghouse h ON h.b_house_id = r.b_house_id
+  WHERE p.payment_status = 'Paid'
+  GROUP BY h.b_house_id, h.place_name
+  HAVING SUM(p.payment_total) > p_min_total
+  ORDER BY SUM(p.payment_total) DESC, h.b_house_id;
+$$;
+SELECT * FROM fn_kos_pembayaran_lebih_dari(15000000);
+
+\echo '=== Qc. Kos dengan rata-rata harga kamar lebih dari X rupiah (PIC: Muhammad Ja''far Hizbullah) ==='
+CREATE OR REPLACE FUNCTION fn_kos_rata_harga_lebih_dari(p_min_rata NUMERIC)
+RETURNS TABLE (b_house_id INT, place_name VARCHAR, jumlah_kamar BIGINT, rata_rata_harga NUMERIC)
+LANGUAGE sql STABLE AS $$
+  SELECT h.b_house_id, h.place_name, COUNT(r.room_id), ROUND(AVG(r.monthly_price), 0)
+  FROM boardinghouse h
+  JOIN room r ON r.b_house_id = h.b_house_id
+  GROUP BY h.b_house_id, h.place_name
+  HAVING AVG(r.monthly_price) > p_min_rata
+  ORDER BY AVG(r.monthly_price) DESC, h.b_house_id;
+$$;
+SELECT * FROM fn_kos_rata_harga_lebih_dari(1500000);
+
+\echo '=== Qd. Penyewa yang total lama sewanya lebih dari N bulan (PIC: Vincelli Choandra) ==='
+CREATE OR REPLACE FUNCTION fn_penyewa_sewa_lebih_dari(p_min_bulan INT)
+RETURNS TABLE (cust_id INT, cust_name VARCHAR, jumlah_booking BIGINT, total_bulan_sewa BIGINT)
+LANGUAGE sql STABLE AS $$
+  SELECT c.cust_id, c.cust_name, COUNT(b.booking_id), SUM(b.rent_duration)
+  FROM customer c
+  JOIN booking b ON b.cust_id = c.cust_id
+  WHERE b.booking_status <> 'Cancelled'
+  GROUP BY c.cust_id, c.cust_name
+  HAVING SUM(b.rent_duration) > p_min_bulan
+  ORDER BY SUM(b.rent_duration) DESC, c.cust_id;
+$$;
+SELECT * FROM fn_penyewa_sewa_lebih_dari(3);
