@@ -789,109 +789,145 @@ SELECT (SELECT COUNT(*) FROM owner) AS owners, (SELECT COUNT(*) FROM boardinghou
 -- =====================================================================
 
 -- RealKost — Query studi kasus (PostgreSQL), Subbab 3.6
--- Delapan query latihan materi query setelah UAS, disusun kelompok untuk studi kasus RealKost.
--- Setiap anggota mengerjakan dua query (PIC). Versi awal dirapikan agar berjalan di PostgreSQL:
--- GROUP_CONCAT (MySQL) diganti STRING_AGG, NULLS LAST pada urutan rating, dan ORDER BY ditambahkan
--- agar urutan hasil tetap.
+-- Delapan query yang mencakup seluruh materi query: NULL dan LIKE, UNION dan EXCEPT, fungsi agregat,
+-- subquery, view, stored procedure, function dan trigger. Setiap anggota mengerjakan dua query (PIC).
+-- Versi awal ditulis dengan sintaks MySQL (DELIMITER, BEGIN ... END) dan disesuaikan ke PostgreSQL:
+-- procedure mengembalikan hasil lewat refcursor, function dan trigger memakai PL/pgSQL, dan
+-- ORDER BY ditambahkan agar urutan hasil tetap.
 
-\echo '=== Q1. Total penghasilan tiap pemilik kos dari pembayaran lunas (PIC: Muhammad Ja''far Hizbullah) ==='
+\echo '=== Q1. Kos dekat kampus yang kamarnya belum memiliki foto (PIC: Muhammad Ja''far Hizbullah) ==='
+SELECT
+    bh.place_name,
+    bh.district,
+    r.room_number,
+    bh.description
+FROM room r
+JOIN boardinghouse bh   ON r.b_house_id = bh.b_house_id
+LEFT JOIN roomphoto rp  ON r.room_id = rp.room_id
+WHERE rp.photo_id IS NULL
+  AND bh.description LIKE '%kampus%'
+ORDER BY bh.place_name, r.room_number;
+
+\echo '=== Q2. Gabungan kontak pemilik dan penyewa, serta penyewa yang belum pernah booking (PIC: Ahmad Najmi) ==='
+SELECT owner_name AS nama, owner_email AS email, 'Owner' AS peran FROM owner
+UNION
+SELECT cust_name AS nama, cust_email AS email, 'Customer' AS peran FROM customer
+ORDER BY peran DESC, nama;
+
+SELECT cust_id FROM customer
+EXCEPT
+SELECT cust_id FROM booking
+ORDER BY cust_id;
+
+\echo '=== Q3. Total penghasilan tiap pemilik kos dari pembayaran lunas (PIC: Muhammad Ja''far Hizbullah) ==='
 SELECT
     o.owner_name,
+    COUNT(p.payment_id)  AS total_transaksi,
     SUM(p.payment_total) AS total_penghasilan
 FROM owner o
-JOIN boardinghouse b ON o.owner_id = b.owner_id
-JOIN room r          ON b.b_house_id = r.b_house_id
-JOIN booking bk      ON r.room_id = bk.room_id
-JOIN payment p       ON bk.booking_id = p.booking_id
+JOIN boardinghouse bh ON o.owner_id = bh.owner_id
+JOIN room r           ON bh.b_house_id = r.b_house_id
+JOIN booking bk       ON r.room_id = bk.room_id
+JOIN payment p        ON bk.booking_id = p.booking_id
 WHERE p.payment_status = 'Paid'
 GROUP BY o.owner_id, o.owner_name
 ORDER BY total_penghasilan DESC;
 
-\echo '=== Q2. Daftar kamar kosong beserta fasilitasnya (PIC: Ahmad Najmi) ==='
+\echo '=== Q4. Kamar dengan harga di atas rata-rata (PIC: Ahmad Najmi) ==='
 SELECT
     bh.place_name,
     r.room_number,
-    r.monthly_price,
-    STRING_AGG(f.facility_name, ', ' ORDER BY f.facility_name) AS daftar_fasilitas
+    r.monthly_price
 FROM room r
-JOIN boardinghouse bh     ON r.b_house_id = bh.b_house_id
-LEFT JOIN roomfacility rf ON r.room_id = rf.room_id
-LEFT JOIN facility f      ON rf.facility_id = f.facility_id
-WHERE r.room_status = 'Available'
-GROUP BY r.room_id, bh.place_name, r.room_number, r.monthly_price
-ORDER BY bh.place_name, r.room_number;
+JOIN boardinghouse bh ON r.b_house_id = bh.b_house_id
+WHERE r.monthly_price > (
+    SELECT AVG(monthly_price) FROM room
+)
+ORDER BY r.monthly_price DESC, bh.place_name, r.room_number;
 
-\echo '=== Q3. Rata-rata rating dan jumlah ulasan tiap kos (PIC: Muhammad Ja''far Hizbullah) ==='
+\echo '=== Q5. View ringkasan kamar yang tersedia (PIC: Daniel Christopher Runkat) ==='
+CREATE OR REPLACE VIEW vw_kamar_tersedia AS
 SELECT
     bh.place_name,
     bh.house_type,
-    COUNT(cr.review_id)      AS jumlah_ulasan,
-    ROUND(AVG(cr.rating), 2) AS rata_rata_rating
-FROM boardinghouse bh
-LEFT JOIN customerreview cr ON bh.b_house_id = cr.b_house_id
-GROUP BY bh.b_house_id, bh.place_name, bh.house_type
-ORDER BY rata_rata_rating DESC NULLS LAST, bh.place_name;
-
-\echo '=== Q4. Daftar transaksi yang belum dibayar (PIC: Ahmad Najmi) ==='
-SELECT
-    bk.booking_id,
-    c.cust_name,
-    c.cust_phone_num,
-    bh.place_name,
-    r.room_number,
-    p.payment_total,
-    p.payment_method
-FROM payment p
-JOIN booking bk       ON p.booking_id = bk.booking_id
-JOIN customer c       ON bk.cust_id = c.cust_id
-JOIN room r           ON bk.room_id = r.room_id
-JOIN boardinghouse bh ON r.b_house_id = bh.b_house_id
-WHERE p.payment_status = 'Unpaid'
-ORDER BY bk.booking_id;
-
-\echo '=== Q5. Jumlah kamar tersedia dan terisi per kos (PIC: Daniel Christopher Runkat) ==='
-SELECT
-    bh.place_name,
-    COUNT(r.room_id) AS total_kamar,
-    SUM(CASE WHEN r.room_status = 'Occupied'  THEN 1 ELSE 0 END) AS kamar_terisi,
-    SUM(CASE WHEN r.room_status = 'Available' THEN 1 ELSE 0 END) AS kamar_kosong
-FROM boardinghouse bh
-LEFT JOIN room r ON bh.b_house_id = r.b_house_id
-GROUP BY bh.b_house_id, bh.place_name
-ORDER BY bh.b_house_id;
-
-\echo '=== Q6. Total transaksi lunas berdasarkan metode pembayaran (PIC: Vincelli Choandra) ==='
-SELECT
-    payment_method,
-    COUNT(payment_id)  AS jumlah_transaksi,
-    SUM(payment_total) AS total_nominal
-FROM payment
-WHERE payment_status = 'Paid'
-GROUP BY payment_method
-ORDER BY jumlah_transaksi DESC, payment_method;
-
-\echo '=== Q7. Penyewa dengan masa sewa aktif dan tanggal berakhirnya (PIC: Daniel Christopher Runkat) ==='
-SELECT
-    c.cust_name,
-    bh.place_name,
-    r.room_number,
-    bk.date_initiation AS mulai_sewa,
-    bk.end_date        AS selesai_sewa,
-    bk.rent_duration   AS durasi_bulan
-FROM booking bk
-JOIN customer c       ON bk.cust_id = c.cust_id
-JOIN room r           ON bk.room_id = r.room_id
-JOIN boardinghouse bh ON r.b_house_id = bh.b_house_id
-WHERE bk.booking_status = 'Active'
-ORDER BY bk.end_date ASC;
-
-\echo '=== Q8. Harga kamar termurah dan termahal di setiap kos (PIC: Vincelli Choandra) ==='
-SELECT
-    bh.place_name,
     bh.district,
-    MIN(r.monthly_price) AS harga_termurah,
-    MAX(r.monthly_price) AS harga_termahal
-FROM boardinghouse bh
-JOIN room r ON bh.b_house_id = r.b_house_id
-GROUP BY bh.b_house_id, bh.place_name, bh.district
-ORDER BY bh.b_house_id;
+    r.room_number,
+    r.room_size,
+    r.monthly_price
+FROM room r
+JOIN boardinghouse bh ON r.b_house_id = bh.b_house_id
+WHERE r.room_status = 'Available';
+
+SELECT * FROM vw_kamar_tersedia ORDER BY place_name, room_number;
+
+\echo '=== Q6. Stored procedure riwayat booking berdasarkan ID penyewa (PIC: Vincelli Choandra) ==='
+CREATE OR REPLACE PROCEDURE sp_riwayat_booking(p_cust_id INT, INOUT hasil REFCURSOR DEFAULT 'riwayat_booking')
+LANGUAGE plpgsql AS $$
+BEGIN
+    OPEN hasil FOR
+    SELECT
+        bk.booking_id,
+        bh.place_name,
+        r.room_number,
+        bk.booking_date,
+        bk.rent_duration,
+        bk.total_price,
+        bk.booking_status
+    FROM booking bk
+    JOIN room r           ON bk.room_id = r.room_id
+    JOIN boardinghouse bh ON r.b_house_id = bh.b_house_id
+    WHERE bk.cust_id = p_cust_id
+    ORDER BY bk.booking_date;
+END;
+$$;
+
+BEGIN;
+CALL sp_riwayat_booking(16);
+FETCH ALL FROM riwayat_booking;
+COMMIT;
+
+\echo '=== Q7. Function rata-rata rating per kos (PIC: Daniel Christopher Runkat) ==='
+CREATE OR REPLACE FUNCTION fn_rata_rating(p_b_house_id INT)
+RETURNS NUMERIC(3,2)
+LANGUAGE plpgsql STABLE AS $$
+DECLARE
+    v_avg NUMERIC(3,2);
+BEGIN
+    SELECT COALESCE(AVG(rating), 0) INTO v_avg
+    FROM customerreview
+    WHERE b_house_id = p_b_house_id;
+    RETURN v_avg;
+END;
+$$;
+
+SELECT place_name, fn_rata_rating(b_house_id) AS rata_rating
+FROM boardinghouse
+ORDER BY b_house_id;
+
+\echo '=== Q8. Trigger status kamar menjadi Occupied saat dibooking (PIC: Vincelli Choandra) ==='
+-- Pada RealKost, status kamar sudah diatur trg_room_status_sync (Subbab 3.5.5 b), yang baru mengubah
+-- kamar menjadi Occupied setelah booking Active (sudah dibayar). Trigger versi query ini mengubah status
+-- tepat saat booking dibuat, sehingga dibuat dan diuji di dalam transaksi yang di-ROLLBACK agar tidak
+-- bertabrakan dengan aturan tersebut.
+BEGIN;
+CREATE FUNCTION fn_update_status_kamar() RETURNS TRIGGER
+LANGUAGE plpgsql AS $$
+BEGIN
+    UPDATE room
+    SET room_status = 'Occupied'
+    WHERE room_id = NEW.room_id;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_update_status_kamar
+AFTER INSERT ON booking
+FOR EACH ROW
+EXECUTE FUNCTION fn_update_status_kamar();
+
+SELECT room_id, room_number, room_status AS status_sebelum FROM room WHERE room_id = 17;
+INSERT INTO booking (room_id, cust_id, booking_date, date_initiation, rent_duration, booking_status)
+VALUES (17, 14, DATE '2026-12-23', DATE '2027-01-01', 3, 'Pending');
+SELECT room_id, room_number, room_status AS status_sesudah FROM room WHERE room_id = 17;
+ROLLBACK;
+SELECT room_id, room_number, room_status AS status_setelah_rollback FROM room WHERE room_id = 17;
