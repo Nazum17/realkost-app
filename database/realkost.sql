@@ -1,7 +1,7 @@
 -- RealKost — Database Technology (LEC), file SQL gabungan (PostgreSQL 18, jalankan dengan psql).
--- Urutan: 1) DDL  2) DML (data contoh)  3) rekonstruksi dataset dan pemeriksaan FD  4) Advanced SQL (view, GROUP BY/HAVING/JOIN, procedure, function, trigger)  5) query dari dosen.
+-- Urutan: 1) DDL  2) DML (data contoh)  3) rekonstruksi dataset dan pemeriksaan FD  4) Advanced SQL (view, GROUP BY/HAVING/JOIN, procedure, function, trigger)  5) query studi kasus.
 -- Jalankan di database uji KOSONG, misalnya:  createdb realkost_test  &&  psql -d realkost_test -f database/realkost.sql
--- Semua nama, e-mail (@example.com) dan nomor telepon pada data contoh adalah fiktif.
+-- Booking 001–012 adalah data contoh fiktif; booking 013 berasal dari kuitansi sewa asli (nomor telepon disamarkan). Semua e-mail (@example.com) dan kata sandi adalah fiktif.
 
 -- =====================================================================
 -- BAGIAN 1 — DDL
@@ -252,6 +252,25 @@ INSERT INTO customerreview (review_id, booking_id, cust_id, b_house_id, rating, 
 ('006', '008', '009', '003', 4, 'Kamar luas dan modern, hanya saja parkir mobil agak terbatas saat malam.', '2026-12-02');
 
 -- Sequence IDENTITY dilanjutkan dari ID terbesar agar data baru tidak bentrok.
+-- Transaksi 013: kuitansi sewa asli dari University Village C8 (Gambar 3.1, Subbab 3.1.1).
+-- Nilai diambil dari kuitansi. Nomor HP disamarkan dan e-mail memakai @example.com. Atribut yang tidak
+-- tercetak pada kuitansi (rekening pemilik, foto KTP, deskripsi kos) dibiarkan NULL; kata sandi berupa contoh.
+INSERT INTO owner (owner_id, owner_email, owner_name, owner_phone_num, owner_password, bank_name, bank_account_num) VALUES
+('005', 'atha@example.com', 'Atha', '08**********', 'hashed_pass_005', NULL, NULL);
+INSERT INTO boardinghouse (b_house_id, address, description, place_name, owner_id, house_type, city, district) VALUES
+('006', 'Genitri, Tirtomoyo', NULL, 'University Village C8', '005', 'Putra', 'Kabupaten Malang', 'Pakis');
+INSERT INTO room (room_id, b_house_id, monthly_price, room_status, room_floor, room_number, room_size, max_occupancy) VALUES
+('019', '006', 1300000, 'Occupied', 1, '3', '3x3 m', 1);
+INSERT INTO roomfacility (room_id, facility_id, total_facility) VALUES
+('019', '001', 1), ('019', '003', 1), ('019', '004', 1), ('019', '005', 1), ('019', '009', 1);
+INSERT INTO customer (cust_id, cust_email, cust_name, cust_phone_num, cust_password, cust_gender, url_ktp) VALUES
+('016', 'nazmi@example.com', 'Nazmi', '08**********', 'cust_pass_016', 'Laki-laki', NULL);
+INSERT INTO booking (booking_id, room_id, cust_id, booking_date, date_initiation, rent_duration, booking_status, total_price, end_date) VALUES
+('013', '019', '016', '2026-10-24', '2026-10-24', 2, 'Active', 2600000, '2026-12-24');
+INSERT INTO payment (payment_id, payment_date, payment_total, payment_method, payment_status, booking_id) VALUES
+('013', '2026-10-30', 1300000, 'Transfer', 'Paid', '013'),
+('014', '2026-11-28', 1300000, 'Transfer', 'Paid', '013');
+
 DO $$ BEGIN
   PERFORM setval(pg_get_serial_sequence('owner', 'owner_id'), (SELECT MAX(owner_id) FROM owner));
   PERFORM setval(pg_get_serial_sequence('boardinghouse', 'b_house_id'), (SELECT MAX(b_house_id) FROM boardinghouse));
@@ -277,7 +296,7 @@ COMMIT;
 SET client_min_messages = notice;
 \pset footer on
 
-\echo '=== 20a. unf_booking_record: satu baris per booking x fasilitas kamar (seperti dataset awal) ==='
+\echo '=== 20a. unf_booking_record: satu baris per booking x fasilitas kamar x pembayaran (seperti dataset awal) ==='
 CREATE OR REPLACE VIEW unf_booking_record AS
 SELECT lpad(b.booking_id::text, 3, '0') AS booking_id, b.booking_date, b.date_initiation, b.rent_duration, b.booking_status,
        b.total_price::bigint AS total_price, b.end_date,
@@ -300,7 +319,7 @@ LEFT JOIN payment p      ON p.booking_id = b.booking_id
 LEFT JOIN roomphoto ph   ON ph.room_id = r.room_id
 LEFT JOIN customerreview cr ON cr.booking_id = b.booking_id;
 SELECT COUNT(*) AS rows_all_bookings,
-       COUNT(*) FILTER (WHERE booking_id IN ('001', '004', '012')) AS rows_sample_bookings_001_004_012
+       COUNT(*) FILTER (WHERE booking_id = '013') AS rows_receipt_booking_013
 FROM unf_booking_record;
 
 \echo '=== 20b. Pemeriksaan FD pada dataset: jumlah nilai determinan yang memiliki lebih dari satu nilai dependen ==='
@@ -312,8 +331,8 @@ UNION ALL SELECT '02. facility_id -> atribut fasilitas', COUNT(*) FROM (SELECT f
        HAVING COUNT(DISTINCT (facility_name, facility_type)) > 1) x
 UNION ALL SELECT '03. (room_id, facility_id) -> total_facility', COUNT(*) FROM (SELECT room_id, facility_id FROM unf_booking_record GROUP BY room_id, facility_id
        HAVING COUNT(DISTINCT total_facility) > 1) x
-UNION ALL SELECT '04. payment_id -> atribut pembayaran', COUNT(*) FROM (SELECT payment_id FROM unf_booking_record GROUP BY payment_id
-       HAVING COUNT(DISTINCT (payment_date, payment_total, payment_method, payment_status)) > 1) x
+UNION ALL SELECT '04. payment_id -> atribut pembayaran, booking_id', COUNT(*) FROM (SELECT payment_id FROM unf_booking_record GROUP BY payment_id
+       HAVING COUNT(DISTINCT (payment_date, payment_total, payment_method, payment_status, booking_id)) > 1) x
 UNION ALL SELECT '05. cust_id -> atribut penyewa', COUNT(*) FROM (SELECT cust_id FROM unf_booking_record GROUP BY cust_id
        HAVING COUNT(DISTINCT (cust_email, cust_name, cust_phone_num, cust_password, cust_gender, url_ktp)) > 1) x
 UNION ALL SELECT '06. room_id -> atribut kamar', COUNT(*) FROM (SELECT room_id FROM unf_booking_record GROUP BY room_id
@@ -328,10 +347,16 @@ UNION ALL SELECT '10. review_id -> atribut ulasan', COUNT(*) FROM (SELECT review
        HAVING COUNT(DISTINCT (rating, comment, review_date)) > 1) x
 ) t ORDER BY fd;
 
-\echo '=== 20c. Lossless join: rekonstruksi dari 10 tabel 3NF menghasilkan kembali setiap pasangan booking x fasilitas kamar ==='
-SELECT (SELECT COUNT(*) FROM booking b JOIN roomfacility rf ON rf.room_id = b.room_id) AS expected_rows,
+\echo '=== 20d. Kunci 1NF: (payment_id, facility_id) unik untuk setiap baris, (booking_id, facility_id) tidak ==='
+SELECT COUNT(*) AS rows_dataset,
+       (SELECT COUNT(*) FROM (SELECT DISTINCT payment_id, facility_id FROM unf_booking_record) x) AS distinct_payment_facility,
+       (SELECT COUNT(*) FROM (SELECT DISTINCT booking_id, facility_id FROM unf_booking_record) x) AS distinct_booking_facility
+FROM unf_booking_record;
+
+\echo '=== 20c. Lossless join: rekonstruksi dari 10 tabel 3NF menghasilkan kembali setiap baris pembayaran x fasilitas kamar ==='
+SELECT (SELECT COUNT(*) FROM payment p JOIN booking b ON b.booking_id = p.booking_id JOIN roomfacility rf ON rf.room_id = b.room_id) AS expected_rows,
        (SELECT COUNT(*) FROM unf_booking_record) AS reconstructed_rows,
-       (SELECT COUNT(*) FROM (SELECT DISTINCT booking_id, facility_id FROM unf_booking_record) x) AS distinct_booking_facility;
+       (SELECT COUNT(*) FROM (SELECT DISTINCT payment_id, facility_id FROM unf_booking_record) x) AS distinct_payment_facility;
 
 -- =====================================================================
 -- BAGIAN 4 — ADVANCED SQL
@@ -560,14 +585,19 @@ CREATE OR REPLACE TRIGGER trg_room_status_sync AFTER UPDATE OF booking_status ON
 FOR EACH ROW WHEN (OLD.booking_status IS DISTINCT FROM NEW.booking_status)
 EXECUTE FUNCTION trg_room_status_sync_fn();
 
-\echo '=== 5c. trg_payment_amount_check: pembayaran Paid harus sama dengan total booking ==='
+\echo '=== 5c. trg_payment_amount_check: total pembayaran Paid tidak boleh melebihi total booking ==='
 CREATE OR REPLACE FUNCTION trg_payment_amount_check_fn() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE v_total NUMERIC;
+DECLARE v_total NUMERIC; v_paid NUMERIC;
 BEGIN
+  -- Sewa boleh dibayar bertahap (misalnya per bulan seperti pada kuitansi), tetapi jumlah semua
+  -- pembayaran Paid untuk satu booking tidak boleh melebihi total_price booking tersebut.
   IF NEW.payment_status = 'Paid' THEN
     SELECT total_price INTO v_total FROM booking WHERE booking_id = NEW.booking_id;
-    IF NEW.payment_total <> v_total THEN
-      RAISE EXCEPTION 'Jumlah pembayaran % tidak sama dengan total booking %', NEW.payment_total, v_total;
+    SELECT COALESCE(SUM(payment_total), 0) INTO v_paid FROM payment
+    WHERE booking_id = NEW.booking_id AND payment_status = 'Paid'
+      AND payment_id IS DISTINCT FROM NEW.payment_id;
+    IF v_paid + NEW.payment_total > v_total THEN
+      RAISE EXCEPTION 'Total pembayaran lunas % melebihi total booking %', v_paid + NEW.payment_total, v_total;
     END IF;
   END IF;
   RETURN NEW;
@@ -704,11 +734,11 @@ ROLLBACK;
 
 \echo '=== DEMO 3b. CRUD kamar; kamar yang sudah punya booking tidak dapat dihapus ==='
 BEGIN;
-CALL sp_manage_room('Create', 19, 5, 'N04', 1650000, 2, '3x4 m', 1);
-CALL sp_manage_room('Update', 19, p_price => 1700000);
-SELECT room_id, b_house_id, room_number, room_floor, room_size, monthly_price, room_status FROM room WHERE room_id = 19;
-CALL sp_manage_room('Delete', 19);
-SELECT COUNT(*) AS room_19_after_delete FROM room WHERE room_id = 19;
+CALL sp_manage_room('Create', 20, 5, 'N04', 1650000, 2, '3x4 m', 1);
+CALL sp_manage_room('Update', 20, p_price => 1700000);
+SELECT room_id, b_house_id, room_number, room_floor, room_size, monthly_price, room_status FROM room WHERE room_id = 20;
+CALL sp_manage_room('Delete', 20);
+SELECT COUNT(*) AS room_20_after_delete FROM room WHERE room_id = 20;
 DO $$ BEGIN CALL sp_manage_room('Delete', 1);
 EXCEPTION WHEN others THEN RAISE NOTICE 'Ditolak sesuai harapan: %', SQLERRM; END $$;
 ROLLBACK;
@@ -737,7 +767,7 @@ ROLLBACK;
 
 \echo '=== DEMO 5c + 5d + 5e. Data yang tidak konsisten ditolak trigger ==='
 BEGIN;
-DO $$ BEGIN UPDATE payment SET payment_total = 5000000, payment_status = 'Paid' WHERE payment_id = 12;
+DO $$ BEGIN INSERT INTO payment (booking_id, payment_date, payment_total, payment_method, payment_status) VALUES (13, DATE '2026-12-20', 1300000, 'Transfer', 'Paid');
 EXCEPTION WHEN others THEN RAISE NOTICE 'Ditolak sesuai harapan: %', SQLERRM; END $$;
 DO $$ BEGIN INSERT INTO customerreview (booking_id, cust_id, b_house_id, rating, comment, review_date) VALUES (12, 13, 1, 5, 'Belum menyewa', DATE '2026-12-20');
 EXCEPTION WHEN others THEN RAISE NOTICE 'Ditolak sesuai harapan: %', SQLERRM; END $$;
@@ -755,68 +785,113 @@ SELECT (SELECT COUNT(*) FROM owner) AS owners, (SELECT COUNT(*) FROM boardinghou
        (SELECT booking_status FROM booking WHERE booking_id = 12) AS booking_12_status;
 
 -- =====================================================================
--- BAGIAN 5 — QUERY DARI DOSEN SETELAH PRESENTASI
+-- BAGIAN 5 — QUERY STUDI KASUS
 -- =====================================================================
 
--- RealKost — Query yang diberikan dosen setelah presentasi (PostgreSQL / PL/pgSQL)
--- Pola soal mengikuti contoh laporan yang ditunjuk dosen (Group By + Having + Join dengan parameter),
--- disesuaikan dengan studi kasus RealKost. Satu anggota mengerjakan satu soal (PIC).
--- Setiap soal dibuat sebagai function berparameter, lalu dipanggil dengan nilai contoh.
+-- RealKost — Query studi kasus (PostgreSQL), Subbab 3.6
+-- Delapan query latihan materi query setelah UAS, disusun kelompok untuk studi kasus RealKost.
+-- Setiap anggota mengerjakan dua query (PIC). Versi awal dirapikan agar berjalan di PostgreSQL:
+-- GROUP_CONCAT (MySQL) diganti STRING_AGG, NULLS LAST pada urutan rating, dan ORDER BY ditambahkan
+-- agar urutan hasil tetap.
 
-\echo '=== Qa. Kos yang kamarnya disewa lebih dari N bulan (PIC: Ahmad Najmi) ==='
-CREATE OR REPLACE FUNCTION fn_kos_disewa_lebih_dari(p_min_bulan INT)
-RETURNS TABLE (b_house_id INT, place_name VARCHAR, jumlah_booking BIGINT, total_bulan_disewa BIGINT)
-LANGUAGE sql STABLE AS $$
-  SELECT h.b_house_id, h.place_name, COUNT(b.booking_id), SUM(b.rent_duration)
-  FROM booking b
-  JOIN room r          ON r.room_id = b.room_id
-  JOIN boardinghouse h ON h.b_house_id = r.b_house_id
-  WHERE b.booking_status <> 'Cancelled'
-  GROUP BY h.b_house_id, h.place_name
-  HAVING SUM(b.rent_duration) > p_min_bulan
-  ORDER BY SUM(b.rent_duration) DESC, h.b_house_id;
-$$;
-SELECT * FROM fn_kos_disewa_lebih_dari(6);
+\echo '=== Q1. Total penghasilan tiap pemilik kos dari pembayaran lunas (PIC: Muhammad Ja''far Hizbullah) ==='
+SELECT
+    o.owner_name,
+    SUM(p.payment_total) AS total_penghasilan
+FROM owner o
+JOIN boardinghouse b ON o.owner_id = b.owner_id
+JOIN room r          ON b.b_house_id = r.b_house_id
+JOIN booking bk      ON r.room_id = bk.room_id
+JOIN payment p       ON bk.booking_id = p.booking_id
+WHERE p.payment_status = 'Paid'
+GROUP BY o.owner_id, o.owner_name
+ORDER BY total_penghasilan DESC;
 
-\echo '=== Qb. Kos dengan total pembayaran lunas lebih dari X rupiah (PIC: Daniel Christopher Runkat) ==='
-CREATE OR REPLACE FUNCTION fn_kos_pembayaran_lebih_dari(p_min_total NUMERIC)
-RETURNS TABLE (b_house_id INT, place_name VARCHAR, jumlah_pembayaran BIGINT, total_pembayaran NUMERIC)
-LANGUAGE sql STABLE AS $$
-  SELECT h.b_house_id, h.place_name, COUNT(p.payment_id), SUM(p.payment_total)
-  FROM payment p
-  JOIN booking b       ON b.booking_id = p.booking_id
-  JOIN room r          ON r.room_id = b.room_id
-  JOIN boardinghouse h ON h.b_house_id = r.b_house_id
-  WHERE p.payment_status = 'Paid'
-  GROUP BY h.b_house_id, h.place_name
-  HAVING SUM(p.payment_total) > p_min_total
-  ORDER BY SUM(p.payment_total) DESC, h.b_house_id;
-$$;
-SELECT * FROM fn_kos_pembayaran_lebih_dari(15000000);
+\echo '=== Q2. Daftar kamar kosong beserta fasilitasnya (PIC: Ahmad Najmi) ==='
+SELECT
+    bh.place_name,
+    r.room_number,
+    r.monthly_price,
+    STRING_AGG(f.facility_name, ', ' ORDER BY f.facility_name) AS daftar_fasilitas
+FROM room r
+JOIN boardinghouse bh     ON r.b_house_id = bh.b_house_id
+LEFT JOIN roomfacility rf ON r.room_id = rf.room_id
+LEFT JOIN facility f      ON rf.facility_id = f.facility_id
+WHERE r.room_status = 'Available'
+GROUP BY r.room_id, bh.place_name, r.room_number, r.monthly_price
+ORDER BY bh.place_name, r.room_number;
 
-\echo '=== Qc. Kos dengan rata-rata harga kamar lebih dari X rupiah (PIC: Muhammad Ja''far Hizbullah) ==='
-CREATE OR REPLACE FUNCTION fn_kos_rata_harga_lebih_dari(p_min_rata NUMERIC)
-RETURNS TABLE (b_house_id INT, place_name VARCHAR, jumlah_kamar BIGINT, rata_rata_harga NUMERIC)
-LANGUAGE sql STABLE AS $$
-  SELECT h.b_house_id, h.place_name, COUNT(r.room_id), ROUND(AVG(r.monthly_price), 0)
-  FROM boardinghouse h
-  JOIN room r ON r.b_house_id = h.b_house_id
-  GROUP BY h.b_house_id, h.place_name
-  HAVING AVG(r.monthly_price) > p_min_rata
-  ORDER BY AVG(r.monthly_price) DESC, h.b_house_id;
-$$;
-SELECT * FROM fn_kos_rata_harga_lebih_dari(1500000);
+\echo '=== Q3. Rata-rata rating dan jumlah ulasan tiap kos (PIC: Muhammad Ja''far Hizbullah) ==='
+SELECT
+    bh.place_name,
+    bh.house_type,
+    COUNT(cr.review_id)      AS jumlah_ulasan,
+    ROUND(AVG(cr.rating), 2) AS rata_rata_rating
+FROM boardinghouse bh
+LEFT JOIN customerreview cr ON bh.b_house_id = cr.b_house_id
+GROUP BY bh.b_house_id, bh.place_name, bh.house_type
+ORDER BY rata_rata_rating DESC NULLS LAST, bh.place_name;
 
-\echo '=== Qd. Penyewa yang total lama sewanya lebih dari N bulan (PIC: Vincelli Choandra) ==='
-CREATE OR REPLACE FUNCTION fn_penyewa_sewa_lebih_dari(p_min_bulan INT)
-RETURNS TABLE (cust_id INT, cust_name VARCHAR, jumlah_booking BIGINT, total_bulan_sewa BIGINT)
-LANGUAGE sql STABLE AS $$
-  SELECT c.cust_id, c.cust_name, COUNT(b.booking_id), SUM(b.rent_duration)
-  FROM customer c
-  JOIN booking b ON b.cust_id = c.cust_id
-  WHERE b.booking_status <> 'Cancelled'
-  GROUP BY c.cust_id, c.cust_name
-  HAVING SUM(b.rent_duration) > p_min_bulan
-  ORDER BY SUM(b.rent_duration) DESC, c.cust_id;
-$$;
-SELECT * FROM fn_penyewa_sewa_lebih_dari(3);
+\echo '=== Q4. Daftar transaksi yang belum dibayar (PIC: Ahmad Najmi) ==='
+SELECT
+    bk.booking_id,
+    c.cust_name,
+    c.cust_phone_num,
+    bh.place_name,
+    r.room_number,
+    p.payment_total,
+    p.payment_method
+FROM payment p
+JOIN booking bk       ON p.booking_id = bk.booking_id
+JOIN customer c       ON bk.cust_id = c.cust_id
+JOIN room r           ON bk.room_id = r.room_id
+JOIN boardinghouse bh ON r.b_house_id = bh.b_house_id
+WHERE p.payment_status = 'Unpaid'
+ORDER BY bk.booking_id;
+
+\echo '=== Q5. Jumlah kamar tersedia dan terisi per kos (PIC: Daniel Christopher Runkat) ==='
+SELECT
+    bh.place_name,
+    COUNT(r.room_id) AS total_kamar,
+    SUM(CASE WHEN r.room_status = 'Occupied'  THEN 1 ELSE 0 END) AS kamar_terisi,
+    SUM(CASE WHEN r.room_status = 'Available' THEN 1 ELSE 0 END) AS kamar_kosong
+FROM boardinghouse bh
+LEFT JOIN room r ON bh.b_house_id = r.b_house_id
+GROUP BY bh.b_house_id, bh.place_name
+ORDER BY bh.b_house_id;
+
+\echo '=== Q6. Total transaksi lunas berdasarkan metode pembayaran (PIC: Vincelli Choandra) ==='
+SELECT
+    payment_method,
+    COUNT(payment_id)  AS jumlah_transaksi,
+    SUM(payment_total) AS total_nominal
+FROM payment
+WHERE payment_status = 'Paid'
+GROUP BY payment_method
+ORDER BY jumlah_transaksi DESC, payment_method;
+
+\echo '=== Q7. Penyewa dengan masa sewa aktif dan tanggal berakhirnya (PIC: Daniel Christopher Runkat) ==='
+SELECT
+    c.cust_name,
+    bh.place_name,
+    r.room_number,
+    bk.date_initiation AS mulai_sewa,
+    bk.end_date        AS selesai_sewa,
+    bk.rent_duration   AS durasi_bulan
+FROM booking bk
+JOIN customer c       ON bk.cust_id = c.cust_id
+JOIN room r           ON bk.room_id = r.room_id
+JOIN boardinghouse bh ON r.b_house_id = bh.b_house_id
+WHERE bk.booking_status = 'Active'
+ORDER BY bk.end_date ASC;
+
+\echo '=== Q8. Harga kamar termurah dan termahal di setiap kos (PIC: Vincelli Choandra) ==='
+SELECT
+    bh.place_name,
+    bh.district,
+    MIN(r.monthly_price) AS harga_termurah,
+    MAX(r.monthly_price) AS harga_termahal
+FROM boardinghouse bh
+JOIN room r ON bh.b_house_id = r.b_house_id
+GROUP BY bh.b_house_id, bh.place_name, bh.district
+ORDER BY bh.b_house_id;
